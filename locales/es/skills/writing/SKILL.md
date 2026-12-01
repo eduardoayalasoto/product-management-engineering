@@ -1,6 +1,6 @@
 ---
 name: writing
-description: "Úsala al escribir o editar textos de trabajo para que se lean como escritos por una persona concreta para un lector concreto: reportes semanales, PRD, correos de actualización, mensajes de chat, notas de lanzamiento, políticas. Elimina patrones que suenan a IA (énfasis teatral, afirmaciones infladas, transiciones de relleno, residuos de chat) sin cambiar un solo hecho, grado de certeza ni compromiso, y pasa a modo entrevista cuando al texto le falta lo que solo sabe quien escribe."
+description: "Úsala al escribir o editar textos de trabajo para que se lean como escritos por una persona concreta para un lector concreto: reportes semanales, PRD, correos de actualización, mensajes de chat, notas de lanzamiento, políticas. Elimina patrones que suenan a IA (énfasis teatral, afirmaciones infladas, transiciones de relleno, residuos de chat) sin cambiar un solo hecho, grado de certeza ni compromiso, y pasa a modo entrevista cuando al texto le falta lo que solo sabe quien escribe. También hace la entrevista de voz y tono para el equipo interno, el producto y los interesados, y corrige un texto en gramática, lógica y fluidez con arreglos puntuales."
 ---
 
 # Redacción
@@ -70,6 +70,7 @@ Modo reescritura: el texto final. Si se quieren notas, agrega hasta cinco viñet
 | Archivo | Úsalo cuando |
 |---|---|
 | `references/tells.md` | el barrido: categorías de indicios, listas de palabras y frases, reglas de ritmo, sustitutos de la raya |
+| `references/proofreading.md` | corregir un borrador en gramática, lógica y fluidez: qué revisar, el formato del informe y las reglas (cambios mínimos, los hechos no se tocan) |
 | `references/pm-genres.md` | escribes o editas un reporte semanal, PRD, correo de actualización, mensaje de chat, nota de lanzamiento o política |
 | `references/scripts.md` | ejecutas `scripts/sweep_tells.py`, el barrido mecánico, y lees su salida |
 | `references/voice-and-tone-interview.md` | declaras la voz y el tono para los tres públicos, por bloques |

@@ -30,6 +30,11 @@ Which parts of this collection draw on which upstream material. All text here is
 | `sample-data` | pm-skills `dummy-dataset`, command `generate-data` |
 | `user-story-mapping`, `epic-hypothesis-and-breakdown`, `backlog-refinement` | Own |
 
+## writing (proofreading)
+| File | Upstream |
+|---|---|
+| `writing/references/proofreading` | pm-skills `pm-toolkit` `grammar-check` and command `proofread` (checks, report format and rules rewritten; adds the voice-guide and language-variant checks) |
+
 ## strategy
 | File | Upstream |
 |---|---|

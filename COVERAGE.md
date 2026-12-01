@@ -163,12 +163,12 @@ In the upstream snapshot every item is a short redirect to another project; none
 | Upstream item | Type | Our file(s) | Status | Note |
 |---|---|---|---|---|
 | draft-nda | skill | none | Out of scope | Contract drafting is legal work, not product management |
-| grammar-check | skill | `writing/references/tells.md` (related only) | Out of scope | Proofreading of arbitrary text; the writing skill covers style for product documents |
+| grammar-check | skill | `writing/references/proofreading.md` | Covered | Added in 0.2.1: grammar, logic and flow review with targeted fixes, objective and tone check, minimal-change rules |
 | privacy-policy | skill | `legal-privacy/SKILL.md` (related only) | Out of scope | Policy generation is legal work; the plugin ties product pages to an inventory and says it is not legal advice |
 | review-resume | skill | none | Out of scope | Career document, unrelated to product work |
 | draft-nda | command | none | Out of scope | As above |
 | privacy-policy | command | `legal-privacy/SKILL.md` (related only) | Out of scope | As above |
-| proofread | command | `writing/references/tells.md` (related only) | Out of scope | As above |
+| proofread | command | `writing/references/proofreading.md` | Covered | Added in 0.2.1: grammar, logic and flow review with targeted fixes, objective and tone check, minimal-change rules |
 | review-resume | command | none | Out of scope | As above |
 | tailor-resume | command | none | Out of scope | As above |
 
@@ -179,10 +179,11 @@ In the upstream snapshot every item is a short redirect to another project; none
 | Covered, checked as complete | 64 | 35 | 99 |
 | Partial when checked, closed in this pass (now Covered) | 4 | 2 | 6 (listed as Covered above) |
 | Missing | 0 | 0 | 0 |
-| Out of scope | 4 | 5 | 9 |
+| Covered after the audit in 0.2.1 (`grammar-check`, `proofread`: `/pm:writing` proofreading) | 1 | 1 | 2 |
+| Out of scope | 3 | 4 | 7 |
 | Total | 72 | 42 | 114 |
 
-Net after this pass: 105 Covered, 0 Partial, 0 Missing, 9 Out of scope. The 8 AI-shipping rows are Covered by equivalence only (their upstream text is a redirect).
+Net: 107 Covered, 0 Partial, 0 Missing, 7 Out of scope (NDA drafting, privacy-policy generation and resume tools; `legal-privacy` covers keeping privacy statements consistent with what a product does, as a drafting aid). The 8 AI-shipping rows are Covered by equivalence only (their upstream text is a redirect).
 
 ## Added in this pass
 

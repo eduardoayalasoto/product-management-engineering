@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Proofreading in `/pm:writing` (`references/proofreading.md`): grammar, logic and flow review with targeted fixes, checked against the declared voice guide and the text's own language; covers `grammar-check` and `proofread` of `pm-skills`.
+
 ## 0.2.0
 
 - `orchestration` skill and `pm-orchestrator` agent: your PM and auditor. It keeps a run queue (register kind `queue`), decides which skill to invoke and in what order, closes each item against that skill's own closing criteria, and audits compliance. MCP tools `skill_criteria`, `queue_next` and `audit_queue`; the diagnosis gains a queue section.

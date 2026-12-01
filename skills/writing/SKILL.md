@@ -1,6 +1,6 @@
 ---
 name: writing
-description: "Use when writing or editing work text so it reads like a specific person wrote it for a specific reader: weekly reports, PRDs, update emails, chat messages, release notes, policies. Removes AI-sounding patterns (staged emphasis, inflated claims, filler transitions, chat residue) without changing a single fact, certainty or commitment, and switches to interview mode when the text is missing what only the writer knows."
+description: "Use when writing or editing work text so it reads like a specific person wrote it for a specific reader: weekly reports, PRDs, update emails, chat messages, release notes, policies. Removes AI-sounding patterns (staged emphasis, inflated claims, filler transitions, chat residue) without changing a single fact, certainty or commitment, and switches to interview mode when the text is missing what only the writer knows. Also runs the voice and tone interview for the internal team, the product and stakeholders, and proofreads a text for grammar, logic and flow with targeted fixes."
 ---
 
 # Writing
@@ -70,6 +70,7 @@ Rewrite mode: the final text. If notes are wanted, add up to five bullets on wha
 | File | Use it when |
 |---|---|
 | `references/tells.md` | the sweep: tell categories, word and phrase lists, rhythm rules, dash substitutes |
+| `references/proofreading.md` | proofreading a draft for grammar, logic and flow: what to check, the report format, and the rules (minimal changes, facts never touched) |
 | `references/pm-genres.md` | writing or editing a weekly report, PRD, update email, chat message, release note or policy |
 | `references/scripts.md` | running `scripts/sweep_tells.py`, the mechanical sweep, and reading its output |
 | `references/voice-and-tone-interview.md` | declaring voice and tone for the three audiences, in batches |
