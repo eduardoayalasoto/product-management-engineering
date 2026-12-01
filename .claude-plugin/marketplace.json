@@ -1,0 +1,11 @@
+{
+  "name": "product-management-engineering",
+  "owner": { "name": "Eduardo Ayala" },
+  "plugins": [
+    {
+      "name": "pm",
+      "source": "./",
+      "description": "Product management from idea to operation, for any product. Start with /pm:start. Includes the pm-registry MCP server."
+    }
+  ]
+}

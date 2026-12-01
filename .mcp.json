@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pm-registry": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/pm_registry/server.py"]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Platform team",
+  "size": 8,
+  "type": "engineering",
+  "projects": [
+    "Billing rewrite",
+    "Mobile app"
+  ]
+}

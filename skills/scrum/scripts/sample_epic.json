@@ -1,0 +1,17 @@
+{
+  "name": "Dashboard",
+  "personas": [
+    "End user",
+    "Administrator"
+  ],
+  "scope": [
+    "View key metrics",
+    "Customize the layout",
+    "Export data to a file",
+    "Share a view with the team",
+    "Set up automated reports"
+  ],
+  "technical_requirements": [
+    "Cache query results for speed"
+  ]
+}

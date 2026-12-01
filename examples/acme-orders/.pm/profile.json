@@ -1,0 +1,39 @@
+{
+  "name": "acme-orders",
+  "product": "Acme Orders (fictional example)",
+  "language": "en",
+  "current_stage": "build",
+  "parallel_stages": ["validate"],
+  "anticipation_horizon_days": 14,
+  "paths": {
+    "risks": "registers/risk-register.md",
+    "dependencies": "registers/dependency-register.md",
+    "assumptions": "registers/assumption-register.md",
+    "changes": "registers/change-register.md",
+    "decisions": "registers/decision-log.md",
+    "plan": "plan.md",
+    "ssot": "SSOT.md",
+    "meetings_dir": "meetings",
+    "progress_boards": ["boards/delivery-board.md"],
+    "deliverables_matrix": "deliverables-matrix.md"
+  },
+  "ceremonies": {
+    "planning_dir": "ceremonies/planning",
+    "review_dir": "ceremonies/review",
+    "index": "ceremonies/index.md",
+    "extra_indexes": [],
+    "planning_day": 0,
+    "review_day": 4,
+    "planning_pattern": "^Planning_W\\d+_(\\d{4}-\\d{2}-\\d{2})\\.md$",
+    "review_pattern": "^Review_W\\d+_(\\d{4}-\\d{2}-\\d{2})\\.md$"
+  },
+  "calendar": {
+    "holidays": ["2026-03-16"],
+    "breaks": [{"name": "Spring break", "start": "2026-03-30", "end": "2026-04-03"}]
+  },
+  "milestones": [
+    {"name": "Beta with ten pilot users", "date": "2026-03-20", "confirms": "Steering committee", "done": false},
+    {"name": "Kickoff", "date": "2026-02-02", "confirms": "Sponsor", "done": true}
+  ],
+  "limits": {"writable_paths": ["."]}
+}

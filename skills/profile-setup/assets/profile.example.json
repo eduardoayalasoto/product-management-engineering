@@ -1,0 +1,48 @@
+{
+  "name": "Acme Orders",
+  "product": "Order tracking dashboard for the Acme operations team",
+  "current_stage": "define",
+  "parallel_stages": ["discover"],
+  "anticipation_horizon_days": 14,
+  "paths": {
+    "risks": "registers/risks.md",
+    "dependencies": "registers/dependencies.md",
+    "assumptions": "registers/assumptions.md",
+    "changes": "registers/changes.md",
+    "decisions": "registers/decision-log.md",
+    "plan": "plan/work-plan.md",
+    "ssot": "SSOT.md",
+    "hours_log": "plan/hours-log.csv",
+    "meetings_dir": "meetings",
+    "progress_boards": ["boards/data.md", "boards/app.csv"],
+    "deliverables_matrix": "plan/deliverables.md",
+    "budget": "registers/budget.md",
+    "sprints": "registers/sprints.md",
+    "impediments": "registers/impediments.md",
+    "raci": "stakeholders/raci-matrix.md"
+  },
+  "timeline": { "start": "2026-12-07", "end": "2027-02-19", "currency": "USD" },
+  "ceremonies": {
+    "planning_dir": "ceremonies/planning",
+    "review_dir": "ceremonies/review",
+    "index": "ceremonies/index.md",
+    "extra_indexes": [],
+    "planning_day": 0,
+    "review_day": 4,
+    "planning_pattern": "planning_(\\d{4}-\\d{2}-\\d{2})\\.md",
+    "review_pattern": "review_(\\d{4}-\\d{2}-\\d{2})\\.md"
+  },
+  "calendar": {
+    "holidays": ["2026-12-25", "2027-01-01"],
+    "breaks": [
+      { "name": "Year-end break", "start": "2026-12-24", "end": "2027-01-04" }
+    ]
+  },
+  "milestones": [
+    { "name": "Design validated", "date": "2026-12-11", "confirms": "Operations lead", "done": false },
+    { "name": "First release", "date": "2027-02-19", "confirms": "Product sponsor", "done": false }
+  ],
+  "limits": {
+    "writable_paths": ["registers", "plan", "meetings", "ceremonies", "boards", "SSOT.md"]
+  }
+}

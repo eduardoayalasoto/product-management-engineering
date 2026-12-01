@@ -1,0 +1,30 @@
+{
+  "permissionScheme": {"name": "Standard project scheme", "description": "Role-based default for a standard project.", "version": "1.0", "lastUpdated": "YYYY-MM-DD", "owner": "administrator"},
+  "roles": {
+    "projectAdmin": {"description": "Configure the project and manage roles", "typicalGroups": ["project-leads"]},
+    "developer": {"description": "Create, edit and move items", "typicalGroups": ["team-example"]},
+    "user": {"description": "View, comment, create basic items", "typicalGroups": ["org-all-employees"]},
+    "viewer": {"description": "Read only", "typicalGroups": ["stakeholders"]}
+  },
+  "permissions": {
+    "project": {
+      "administer_project": {"description": "Manage settings, roles and permissions", "grantedTo": ["projectAdmin"]},
+      "browse_project": {"description": "View the project and its items", "grantedTo": ["projectAdmin", "developer", "user", "viewer"]}
+    },
+    "items": {
+      "create_items": {"description": "Create items", "grantedTo": ["projectAdmin", "developer", "user"]},
+      "edit_items": {"description": "Edit fields", "grantedTo": ["projectAdmin", "developer"]},
+      "delete_items": {"description": "Delete items permanently", "grantedTo": ["projectAdmin"]},
+      "transition_items": {"description": "Move items between states", "grantedTo": ["projectAdmin", "developer"]},
+      "set_privacy_level": {"description": "Set the privacy level", "grantedTo": ["projectAdmin"]}
+    },
+    "comments": {
+      "add_comments": {"description": "Add comments", "grantedTo": ["projectAdmin", "developer", "user"]},
+      "delete_all_comments": {"description": "Delete any comment", "grantedTo": ["projectAdmin"]}
+    }
+  },
+  "projectMappings": [
+    {"project": "EXAMPLE", "scheme": "Standard project scheme", "roleAssignments": {"projectAdmin": ["project-leads"], "developer": ["team-example"], "user": ["org-all-employees"], "viewer": ["stakeholders-example"]}}
+  ],
+  "notes": {"usage": "Copy per project and replace group names.", "review": "Quarterly with the access review.", "changes": "Documented and approved by the scheme owner."}
+}
