@@ -10,6 +10,8 @@ Checks
 - Register templates carry the column headers the MCP server parses.
 - No leaks: personal paths, e-mail addresses, or the names listed in scripts/leaks.local.txt (untracked).
 - Scripts compile; no __pycache__/.pyc/desktop.ini in the tree.
+- plugin.json version equals the newest CHANGELOG version and is semver; counts stated in the READMEs and manifests (skills, agents, flows) match the disk.
+- Descriptions longer than 900 characters produce a warning.
 - Every references/*.md file is linked from its SKILL.md (start: workflow-*.md are linked from workflows.md).
 - The English tree has a Spanish counterpart for every skill under es/ (warning only).
 """
@@ -26,8 +28,9 @@ EXPECTED = ["start", "discovery", "definition", "cadence", "risks", "dependencie
             "quality-launch", "measure-operate", "records", "capacity-changes", "profile-setup",
             "strategy", "market-research", "go-to-market", "analytics", "delegation",
             "ui-design", "writing", "legal-privacy", "app-lifecycle", "access-control", "ai-in-product", "product-mcp",
-            "budget", "work-system-setup", "project-management", "scrum"]
+            "budget", "work-system-setup", "project-management", "scrum", "orchestration", "localization"]
 errors, warnings = [], []
+KNOWN_KINDS = {"risks", "dependencies", "assumptions", "changes", "budget", "sprints", "impediments", "queue"}
 
 
 def err(m):
@@ -64,8 +67,8 @@ def frontmatter(text, where):
 def check_tree(skills_dir: Path, label: str, expected_names=True):
     for name in EXPECTED:
         if not (skills_dir / name / "SKILL.md").exists():
-            if label == "es":
-                warnings.append(f"es: skill {name} is not translated yet")
+            if label != "skills":
+                warnings.append(f"{label}: skill {name} is not translated yet")
             else:
                 err(f"{label}: missing skill {name}")
     for sk in sorted(skills_dir.glob("*/SKILL.md")):
@@ -77,8 +80,10 @@ def check_tree(skills_dir: Path, label: str, expected_names=True):
         d = fm.get("description", "")
         if not 1 <= len(d) <= 1024:
             err(f"{label}/{folder}: description has {len(d)} chars")
-        if len(text.encode("utf-8")) > (14 if label == "es" else 12) * 1024:
-            err(f"{label}/{folder}: SKILL.md over {14 if label == 'es' else 12} KB")
+        elif len(d) > 900:
+            warnings.append(f"{label}/{folder}: description has {len(d)} chars (over 900)")
+        if len(text.encode("utf-8")) > (14 if label != "skills" else 12) * 1024:
+            err(f"{label}/{folder}: SKILL.md over {14 if label != 'skills' else 12} KB")
         files = [sk] + sorted((sk.parent / "references").glob("*.md"))
         for ref_file in sorted((sk.parent / "references").glob("*.md")):
             linked = ref_file.name in text or (folder == "start" and ref_file.name.startswith("workflow-"))
@@ -96,6 +101,34 @@ def check_tree(skills_dir: Path, label: str, expected_names=True):
                     err(f"{label}/{folder}/{f.name}: mentions /pm:{s}, which is not a skill")
 
 
+def check_release_consistency():
+    """Version equals the changelog's newest entry; counts stated in docs match the disk."""
+    try:
+        ver = json.loads((REPO / ".claude-plugin/plugin.json").read_text(encoding="utf-8")).get("version", "")
+    except Exception:  # noqa: BLE001
+        return
+    if not re.fullmatch(r"\d+\.\d+\.\d+", ver):
+        err(f"plugin.json version «{ver}» is not semver")
+    cl = (REPO / "CHANGELOG.md").read_text(encoding="utf-8") if (REPO / "CHANGELOG.md").exists() else ""
+    m = re.search(r"^## (\d+\.\d+\.\d+)", cl, re.M)
+    if not m or m.group(1) != ver:
+        err(f"plugin.json version {ver} differs from the newest CHANGELOG entry {m.group(1) if m else 'none'}")
+    skills_n = len([p for p in SKILLS.iterdir() if (p / "SKILL.md").exists()])
+    agents_n = len(list((REPO / "agents").glob("*.md")))
+    flows_n = len(list((SKILLS / "start" / "references").glob("workflow-*.md")))
+    for rel in ("README.md", "README.es.md", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+        p = REPO / rel
+        if not p.exists():
+            continue
+        text = p.read_text(encoding="utf-8")
+        for n in re.findall(r"\b(\d+) (?:skills|habilidades)\b", text):
+            if int(n) != skills_n and int(n) > 20:
+                err(f"{rel}: says {n} skills but the disk has {skills_n}")
+        for n in re.findall(r"\*\*(\d+) (?:end-to-end flows|flujos de punta a punta)\*\*", text):
+            if int(n) != flows_n:
+                err(f"{rel}: says {n} flows but the disk has {flows_n}")
+
+
 def main():
     for rel in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json"):
         try:
@@ -111,11 +144,25 @@ def main():
         pass
 
     check_tree(SKILLS, "skills")
-    es = REPO / "es" / "skills"
-    if es.exists():
-        check_tree(es, "es", expected_names=True)
-    else:
-        warnings.append("no es/skills tree")
+    check_release_consistency()
+    locales = REPO / "locales"
+    found = False
+    if locales.exists():
+        for loc in sorted(p for p in locales.iterdir() if p.is_dir() and not p.name.startswith("_")):
+            if (loc / "skills").exists():
+                found = True
+                check_tree(loc / "skills", loc.name, expected_names=True)
+            rt = loc / "runtime.json"
+            if rt.exists():
+                try:
+                    data = json.loads(rt.read_text(encoding="utf-8"))
+                    for k in data.get("aliases", {}):
+                        if k not in KNOWN_KINDS:
+                            err(f"{loc.name}/runtime.json: unknown register kind «{k}»")
+                except json.JSONDecodeError as e:
+                    err(f"{loc.name}/runtime.json: {e}")
+    if not found:
+        warnings.append("no locales with skills")
 
     cols = {
         "skills/risks/assets/risk-register.md": ["id", "score", "early signal", "triggers on", "plan b", "owner", "next review", "status"],

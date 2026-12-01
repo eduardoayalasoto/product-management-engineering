@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | D-001 | [concrete, verifiable deliverable] | [team] | [milestone or deliverable] | Yes | {{DATE}} | — | — | 0 | Requested | {{DATE}} | [what to do without the input] | [link or note] |
 
-**Statuses:** Requested · Confirmed · At risk · Received · Overdue · Cancelled.
+**Statuses:** Not requested (needed but not yet asked: Requested on stays `—`; escalation counts from the moment it is requested) · Requested · Confirmed · At risk · Received · Overdue · Cancelled.
 
 ## Received and cancelled
 

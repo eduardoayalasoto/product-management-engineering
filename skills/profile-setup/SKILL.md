@@ -1,6 +1,6 @@
 ---
 name: profile-setup
-description: "Use when starting the plugin on a new product or project, or when the project profile is missing or out of date. Runs a short interview in four batches (product and stage, team and cadence, client and governance, rules and limits) and creates <project>/.pm/profile.json and <project>/.pm/profile.md, which every other pm skill reads. Can scaffold a folder structure for a new product."
+description: "Use when starting the plugin on a new product or project, or when the project profile is missing or out of date. Runs a short interview in five batches (product and stage, team and cadence, client and governance, rules and limits, voice and tone) and creates <project>/.pm/profile.json and <project>/.pm/profile.md, which every other pm skill reads. Can scaffold a folder structure for a new product."
 ---
 
 # Project profile
@@ -24,6 +24,8 @@ Short interview, at most four questions per batch. Do not ask what is already in
 
 **Batch 4 · Rules and limits:** folders where writing is allowed; what is never touched; documentation voice and communication voice; whether people's names are allowed; which documents already exist (plan, registers, indexes) so nothing is duplicated.
 
+**Batch 5 · Voice and tone:** run the voice and tone interview of `/pm:writing`: languages and locale per audience, then the internal team, the product and stakeholders. Record the result in `.pm/voice.md` and the locales in `languages`.
+
 Then:
 
 1. Create `.pm/profile.json` and `.pm/profile.md` from `assets/profile.example.json` and `assets/profile.md`.
@@ -46,10 +48,15 @@ Then:
 | `paths.budget` | Budget register (`/pm:budget`); read by `budget_summary` and the diagnosis |
 | `paths.sprints` | Sprint register (capacity, committed, completed); read by `sprint_metrics` |
 | `paths.impediments` | Impediment register; the diagnosis flags open ones without escalation |
+| `paths.voice` | Voice and tone guide (`/pm:writing`); default `.pm/voice.md` |
+| `languages` | `{internal, product, stakeholders}` locale codes, such as `en-US` or `es-MX` |
+| `paths.queue` | Run queue of the orchestrator (`/pm:orchestration`); read by `queue_next` and `audit_queue` |
+| `orchestration` | `{wip_limit, stale_days}`: items allowed Running at once (default 3) and days before a Running item is flagged stale (default 3) |
 | `paths.raci` | RACI matrix and contact directory; read by `raci_check` and `raci_who` |
 | `timeline` | `{start, end, currency}`: project dates and currency, used to compare spend with elapsed time |
 | `ceremonies.planning_dir`, `.review_dir`, `.index`, `.extra_indexes` | Where ceremonies live and their indexes |
 | `ceremonies.planning_day`, `.review_day` | Weekday numbers (0 = Monday) |
+| `ceremonies.sprint_weeks` | 1 or 2; the diagnosis expects a planning only in the first week of a sprint and a review only in its last week. Weeks before `timeline.start` are ignored |
 | `ceremonies.planning_pattern`, `.review_pattern` | Regular expression with the date group |
 | `calendar.holidays` | List of `YYYY-MM-DD` dates |
 | `calendar.breaks` | List of `{name, start, end}` |

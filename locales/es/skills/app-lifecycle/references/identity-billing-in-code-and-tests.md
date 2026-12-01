@@ -1,0 +1,32 @@
+# Identity billing: lectura de entitlements en el código y las pruebas que los fijan
+
+Propósito: cómo el módulo de planes, la costura de sesión, los llamadores sin sesión y la página de precios leen los entitlements, y las pruebas que los fijan.
+
+Úsalo cuando leas entitlements en el código, construyas la página de precios o escribas las pruebas de billing. Los planes y los roles están en `references/identity-roles-and-billing-recipe.md`.
+
+## En el código
+
+- Un solo módulo de planes es la única fuente de capacidades: constantes de slug, un registro de capacidades Free y uno de pago, y una función pura que va de una verificación de feature a entitlements. Mapea cada feature de forma independiente; no tener nada es Free; un slug desconocido no otorga nada. No importa nada del proveedor, así que la suite unitaria contiene toda la tabla sin una key.
+- La costura de sesión lo lee y le pasa la verificación de feature de la sesión. Sin sesión iniciada es Free. El harness autenticado sustituye un verificador, así que una prueba pone un plan en una solicitud sin pasar por un checkout.
+- Verifica cada cuota dentro de la transacción que crea la cosa: el servidor le pasa a la función SQL, como parámetro obligatorio, el límite que la sesión comprobó; la función bloquea la fila del workspace dueño, cuenta y lanza un error con nombre al llegar al límite. La pantalla explica el límite; la base de datos lo hace cumplir.
+- Un llamador sin sesión en el servidor de la app (un token de API, un job) no tiene verificación de feature. Solo cuando el producto tiene esos llamadores: lee la suscripción de la organización y la lista de planes de la organización (en caché unos minutos; el tamaño de página de la lista es pequeño por defecto y tiene un máximo, y un plan que queda fuera de la página se lee como Free, así que pasa un límite mayor que tu número de planes); analiza ambas con un schema; trata como Free una suscripción cuyo estado no sea activo; conserva cada ítem de un plan de organización que esté activo, o cancelado con el fin de su periodo aún por delante (una cancelación termina al final del periodo, así que descartar un ítem cancelado recorta el periodo pagado); toma los slugs de cada ítem conservado de la lista de planes cruzada por id de plan, nunca de las features del plan incrustado en el ítem, que traían solo las visibles, así que con las features con gate ocultas toda llamada de máquina en un workspace de pago se leía como Free; pasa los slugs por la misma función. Una falla de análisis o cualquier error es Free, y un Free proveniente de una lectura fallida nunca se almacena. Este comportamiento es observado, no documentado.
+- Un worker en otro runtime nunca recibe la secret key del proveedor (puede suplantar a cualquier usuario). Cuando necesita conocer un plan, lee el espejo del plan que escribe la app; un límite viene del servidor de la app.
+- El checkout es la tabla de precios del proveedor para organizaciones en la página de precios y la pantalla de billing del miembro, con sesión o sin ella. Sin sesión muestra tarjetas con precios y sin botones, así que la página aporta su propio llamado a la acción. Abre en facturación anual y no hay prop para cambiarlo; fíjalo en la suite del navegador. Un resumen renderizado en el servidor encima, y la descripción de metadata de la página, toman cada capacidad del módulo de planes, con una línea que dice que el proveedor se encarga de precios, pago y cancelación. Una landing puede imprimir sus propias tarjetas de plan cuando cada nombre, precio y línea se lee del archivo de billing; una vez que lleva una etiqueta de analytics, sus propias tarjetas son el único precio que muestra. Sin billing: ni tabla de precios, ni página, ni enlace, ni texto de planes, ni código de entitlements.
+
+## Las pruebas que lo fijan
+
+- Módulo de planes, unitaria: no tener nada es Free; un slug desconocido o la propia feature de un plan Free no otorga nada; las features son independientes; cada slug con gate se fija como literal de cadena para que un cambio de nombre falle antes de llegar a una instancia.
+- Archivo de billing, unitaria: cada capacidad que enuncia una línea visible coincide con el módulo de planes; features con gate ocultas y dentro del token, features de visualización visibles y fuera de él; Free no lleva ningún slug con gate; ninguna línea visible vende lo que no está construido (`/pm:quality-launch`).
+- Instancia contra archivo, integración en desarrollo: los planes de organización del archivo con Free por defecto, los slugs, nombres y precios de cada plan exactamente como los tiene el archivo, con el plan de pago llevando exactamente los slugs con gate. Rechaza una key de producción y se salta ruidosamente si no hay una. Una lectura de verificación en rojo mientras alguien edita el archivo es una condición de carrera, no una falla del código.
+- Llamador sin sesión, unitaria, alimentada con la forma que el proveedor realmente devuelve: un ítem cuyo plan incrustado lleva solo features visibles aun así produce los entitlements de pago a través de la lista de planes, y un ítem cancelado los conserva hasta el fin del periodo y los pierde en ese momento.
+- Sin precio en el código, unitaria: un patrón de monto en moneda (probado a su vez) escaneado sobre cada archivo de texto bajo el código fuente; el resumen renderizado con el módulo de planes simulado con números inusuales; una tabla de organización por página de precios debajo del resumen.
+- Navegador: el resumen muestra las capacidades del módulo y ningún símbolo de moneda; las tarjetas se encuentran por clase de element-key, nunca por redacción; la tarjeta de pago muestra un monto sin que la prueba lo copie; abre en anual; las tarjetas caben y se apilan en un teléfono.
+- Concurrencia: diez creaciones simultáneas contra un límite de uno dejan un solo ganador.
+- Una ausencia solo se puede afirmar una vez que se prueba que la superficie está presente (raíz cargada, tarjetas, precios); de lo contrario, "sin botones al no haber sesión" pasa contra una tabla que nunca se renderizó.
+- Nunca crees un cobro real desde una prueba.
+
+## Cómo saber que funcionó
+
+- No existe ningún literal de moneda en el código de la aplicación y cada slug con gate está fijado como literal de cadena.
+- Un ítem cancelado conserva los entitlements hasta el fin de su periodo en una prueba unitaria.
+- Diez creaciones simultáneas contra un límite de uno dejan exactamente un ganador.

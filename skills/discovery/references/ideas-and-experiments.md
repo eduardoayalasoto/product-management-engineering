@@ -36,7 +36,7 @@ Candidate methods: first-click or task-completion test on a prototype; feature s
 
 ### New product (pretotypes)
 
-1. Write an XYZ hypothesis: "At least X% of Y will do Z". X = share of the market expected to engage; Y = a specific target group; Z = the concrete action.
+1. Write an XYZ hypothesis: "At least X% of Y will do Z". X = share of the market expected to engage; Y = a specific target group; Z = the concrete action. Add a time window S when the test has a deadline ("within S days"), so the hypothesis can fail on a date.
 2. Pick two or three pretotypes: landing page (sign-ups or clicks); explainer video (engagement); email campaign (response and click-through); pre-order or waitlist (willingness to pay); concierge or manual service (deliver by hand to test value).
 3. Apply two rules. **Skin in the game:** only real commitment of time, money or reputation is a reliable signal; interest is cheap. **Your own data first:** collect data from your own experiments; other people's market reports and analogies do not describe your idea.
 4. For each experiment state the hypothesis tested, method, metric and success threshold.

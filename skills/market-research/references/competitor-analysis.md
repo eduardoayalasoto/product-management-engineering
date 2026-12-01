@@ -45,6 +45,9 @@ Use it when: preparing strategy, positioning, sales enablement, a roadmap choice
 | Threats and advantages | How it threatens us; customer base and switching costs; partnerships or ecosystem; recent moves |
 
 ## Best practices
+
+- Explain why each competitor made its choices (target segment, price model, feature focus), not only what the choices are; the reason shows what they will do next.
+- For pricing, record whether it is public, usage-based or only quoted by sales; note which tier it applies to and the read date.
 - Check current websites, pricing pages and customer reviews; look for launches, funding and leadership moves.
 - Separate direct competitors from adjacent alternatives.
 - Validate across several sources; flag competitors gaining traction.

@@ -1,0 +1,30 @@
+{
+  "permissionScheme": {"name": "Esquema de proyecto estándar", "description": "Valor por defecto basado en roles para un proyecto estándar.", "version": "1.0", "lastUpdated": "YYYY-MM-DD", "owner": "administrator"},
+  "roles": {
+    "projectAdmin": {"description": "Configurar el proyecto y administrar los roles", "typicalGroups": ["project-leads"]},
+    "developer": {"description": "Crear, editar y mover elementos", "typicalGroups": ["team-example"]},
+    "user": {"description": "Ver, comentar y crear elementos básicos", "typicalGroups": ["org-all-employees"]},
+    "viewer": {"description": "Solo lectura", "typicalGroups": ["stakeholders"]}
+  },
+  "permissions": {
+    "project": {
+      "administer_project": {"description": "Administrar configuración, roles y permisos", "grantedTo": ["projectAdmin"]},
+      "browse_project": {"description": "Ver el proyecto y sus elementos", "grantedTo": ["projectAdmin", "developer", "user", "viewer"]}
+    },
+    "items": {
+      "create_items": {"description": "Crear elementos", "grantedTo": ["projectAdmin", "developer", "user"]},
+      "edit_items": {"description": "Editar campos", "grantedTo": ["projectAdmin", "developer"]},
+      "delete_items": {"description": "Eliminar elementos de forma permanente", "grantedTo": ["projectAdmin"]},
+      "transition_items": {"description": "Mover elementos entre estados", "grantedTo": ["projectAdmin", "developer"]},
+      "set_privacy_level": {"description": "Definir el nivel de privacidad", "grantedTo": ["projectAdmin"]}
+    },
+    "comments": {
+      "add_comments": {"description": "Agregar comentarios", "grantedTo": ["projectAdmin", "developer", "user"]},
+      "delete_all_comments": {"description": "Eliminar cualquier comentario", "grantedTo": ["projectAdmin"]}
+    }
+  },
+  "projectMappings": [
+    {"project": "EXAMPLE", "scheme": "Esquema de proyecto estándar", "roleAssignments": {"projectAdmin": ["project-leads"], "developer": ["team-example"], "user": ["org-all-employees"], "viewer": ["stakeholders-example"]}}
+  ],
+  "notes": {"usage": "Copiar por proyecto y reemplazar los nombres de grupo.", "review": "Trimestral, junto con la revisión de accesos.", "changes": "Documentados y aprobados por el responsable del esquema."}
+}

@@ -11,7 +11,7 @@ Use it when: the periodic report is due (weekly, biweekly, mid-project) or at a 
 | Headline | One sentence: status and the main reason |
 | Status | Overall traffic light plus one line per area (scope, schedule, budget, quality, team) |
 | Schedule vs plan | Milestones: planned date, forecast date, status; time elapsed vs total |
-| Budget | Spent, committed and forecast against the total, with the register date (budget reporting in `/pm:budget`) |
+| Budget | Spent, committed and forecast against the total, with the register date, only if the voice guide allows figures; otherwise the status in words (on plan, at risk, over) and the numbers in an attachment (budget reporting in `/pm:budget`) |
 | Risk level | Overall level and the top three, cause first (`/pm:risks`) |
 | Decisions needed | What, from whom, by when, with the options |
 | Progress | What was delivered since the last report (demonstrated, not started) |

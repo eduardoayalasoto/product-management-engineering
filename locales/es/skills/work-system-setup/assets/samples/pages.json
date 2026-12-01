@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Guía de incorporación",
+    "last_modified": "2026-05-10",
+    "view_count": 120,
+    "author": "project lead",
+    "labels": [
+      "onboarding"
+    ],
+    "word_count": 900
+  },
+  {
+    "title": "Proceso de lanzamiento antiguo",
+    "last_modified": "2025-09-01",
+    "view_count": 3,
+    "author": "release owner",
+    "labels": [],
+    "word_count": 400
+  },
+  {
+    "title": "Página gigante con todo",
+    "last_modified": "2026-03-01",
+    "view_count": 60,
+    "author": "",
+    "labels": [
+      "reference"
+    ],
+    "word_count": 9000
+  },
+  {
+    "title": "Página incompleta",
+    "last_modified": "2026-05-20",
+    "view_count": 2,
+    "author": "team member",
+    "labels": [
+      "draft"
+    ],
+    "word_count": 20
+  }
+]

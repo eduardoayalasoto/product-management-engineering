@@ -13,6 +13,10 @@ Three observations shape the rules:
 2. **Rewording does not change who composed the text.** A model paraphrasing a model draft leaves its structure and reasoning intact; automated detectors read that composition. Never promise the text is "undetectable". If the writer needs text that is genuinely theirs, use interview mode and build from their own sentences.
 3. **Specifics carry the human signal.** Numbers, names and dates make text read as written by someone who was there. Use only specifics that are in the source or that the writer gives you.
 
+## Declare the voice first
+
+Before writing for a project, check for `.pm/voice.md` (the voice guide). If it does not exist, run the interview in `references/voice-and-tone-interview.md`: an opening batch (languages, approval) and one batch each for the internal team, the product itself and stakeholders. If it exists, read it and write in the section that matches the audience. How the guide is used and updated: `references/voice-and-tone-guide.md`.
+
 ## Pick the mode
 
 - **Rewrite mode (default).** You are given text; you edit it. Use it for operational text whose facts are all present: a status update, a support answer, a release note, a policy, a doc.
@@ -68,6 +72,12 @@ Rewrite mode: the final text. If notes are wanted, add up to five bullets on wha
 | `references/tells.md` | the sweep: tell categories, word and phrase lists, rhythm rules, dash substitutes |
 | `references/pm-genres.md` | writing or editing a weekly report, PRD, update email, chat message, release note or policy |
 | `references/scripts.md` | running `scripts/sweep_tells.py`, the mechanical sweep, and reading its output |
+| `references/voice-and-tone-interview.md` | declaring voice and tone for the three audiences, in batches |
+| `references/internal-team-voice.md` | declaring or applying the voice used inside the team |
+| `references/product-voice-and-ux-copy.md` | declaring or reviewing interface text, errors, empty states, notifications |
+| `references/stakeholder-voice.md` | declaring or applying the voice for executives, clients and other teams |
+| `references/voice-and-tone-guide.md` | using, resolving conflicts in, and updating `.pm/voice.md` |
+| `assets/voice-and-tone.md` | the template of the voice guide |
 
 ## How you can tell it worked
 

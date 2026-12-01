@@ -1,0 +1,42 @@
+{
+  "schemes": [
+    {
+      "name": "Proyecto de equipo",
+      "grants": [
+        {
+          "permission": "browse_project",
+          "group": "team-platform"
+        },
+        {
+          "permission": "edit_items",
+          "group": "team-platform"
+        },
+        {
+          "permission": "delete_items",
+          "group": "org-all-employees"
+        },
+        {
+          "permission": "administer_project",
+          "group": "project-leads"
+        },
+        {
+          "permission": "bulk_change",
+          "user": "someone-direct"
+        }
+      ]
+    },
+    {
+      "name": "Proyecto abierto",
+      "grants": [
+        {
+          "permission": "browse_project",
+          "group": "org-all-employees"
+        },
+        {
+          "permission": "edit_items",
+          "group": "team-open"
+        }
+      ]
+    }
+  ]
+}

@@ -82,6 +82,6 @@ Each step ends with a short confirmation, "ready", that names what was done and 
 
 ## How you can tell it worked
 
-- A sample item moves through every workflow state and a sample impediment is logged and closed without workarounds.
+- A sample item moves through every workflow state and a sample impediment is logged and closed without workarounds, or, with a plain-file tracker, the state rules and the impediment register template are in place.
 - Every person on the team has the right group, and contractors have end dates.
 - The record system is named once, and the first sprint planning needs no further setup.

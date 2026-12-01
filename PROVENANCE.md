@@ -144,6 +144,15 @@ Not ported: `agent-harness/windows-agent-shell` (operating-system specific), eve
 | `budget` skill and templates | Own, from general project-control practice (the scenario in `REAL_WORLD_SCENARIO.md` of that project motivated it) |
 | `start/references/workflow-pm-loop`, `workflow-project-health`, `workflow-grill-pm`, `workflow-sprint-health` | commands `cs-pm-loop`, `project-health`, `cs-grill-pm`, `sprint-health` |
 
+## orchestration, localization, voice and tone, coverage, i18n tooling
+
+| Our part | Origin |
+|---|---|
+| `orchestration` skill and `pm-orchestrator` agent, the run-queue register, `skill_criteria`, `queue_next`, `audit_queue` | Own. Informed by the loop and gate ideas of `pm-skills` (`pm-loop-playbook`, `agentic-delivery-governance`) and `product-engineering` (`independent-review`, `release-gate`) |
+| `localization` skill, `translator` agent, `scripts/i18n.py`, `locales/` layout and `runtime.json` | Own |
+| Voice and tone interview (`writing/references/voice-and-tone-*`, `internal-team-voice`, `product-voice-and-ux-copy`, `stakeholder-voice`, asset `voice-and-tone.md`) | Own |
+| `COVERAGE.md` | Own: matrix of every item of `pm-skills` against this plugin |
+
 ## Left out on purpose
 
 Unrelated to product management (NDA, privacy policy, resume tools, proofreading); vendor-specific parts (named cloud, auth, e-mail, analytics and review tools); software-repository mechanics (hook scripts, wrappers, worktrees, migrations); every upstream link, author attribution and promotional passage.

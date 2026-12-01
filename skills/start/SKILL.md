@@ -61,6 +61,8 @@ One invocation answers three questions: **where are we, what is next, and what i
 | Plans positioning, launch, channels, growth, retention | `/pm:go-to-market` |
 | Analyzes metrics, cohorts, experiments, or writes a metric spec | `/pm:analytics` |
 | Briefs and reviews work delegated to people or AI agents | `/pm:delegation` |
+| Needs the skills or messages in another language, or a translation checked | `/pm:localization` |
+| Wants the whole piece of work driven and audited: which skills to run, in what order, closed against their criteria | `/pm:orchestration` and the `pm-orchestrator` agent |
 | Plans and controls a project end to end: life cycle, gates, charter, RACI, schedule, portfolio, health | `/pm:project-management` |
 | Runs Scrum: roles, events, artifacts, estimation, velocity, retro formats, team health | `/pm:scrum` |
 | Tracks budget: planned, committed, spent, forecast, variance, earned value | `/pm:budget` |

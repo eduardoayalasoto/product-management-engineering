@@ -19,8 +19,12 @@
     "budget": "registers/budget.md",
     "sprints": "registers/sprints.md",
     "impediments": "registers/impediments.md",
-    "raci": "stakeholders/raci-matrix.md"
+    "raci": "stakeholders/raci-matrix.md",
+    "queue": "registers/queue.md",
+    "voice": ".pm/voice.md"
   },
+  "languages": { "internal": "en-US", "product": "en-US", "stakeholders": "en-US" },
+  "orchestration": { "wip_limit": 3, "stale_days": 3 },
   "timeline": { "start": "2026-12-07", "end": "2027-02-19", "currency": "USD" },
   "ceremonies": {
     "planning_dir": "ceremonies/planning",

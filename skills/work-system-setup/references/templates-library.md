@@ -30,7 +30,7 @@ Design patterns are in `references/template-design-patterns.md`, ownership and l
 
 ## Rules
 
-- Placeholders are `{{PROJECT_NAME}}` and `{{DATE}}`; fill them on creation.
+- Placeholders are `{{PROJECT_NAME}}` and `{{DATE}}`; fill them on creation. Templates keep their `{{PLACEHOLDERS}}` on purpose; the scaffold fills them when copying into a project.
 - One owner per template; note version changes in the header.
 - Change a template only after a retro or review shows a repeated gap (`/pm:cadence`).
 - Items already created are not rewritten when a template changes.

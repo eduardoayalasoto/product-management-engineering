@@ -2,8 +2,11 @@
 
 ## Plan per stakeholder or group
 
-| Stakeholder / group | Sequence | Channel | Message | Goal | Frequency | Sender |
-|---|---|---|---|---|---|---|
+| Stakeholder / group | Sequence | Channel | Message | Goal | Frequency | Sender | Planned send date | Status |
+|---|---|---|---|---|---|---|---|---|
+| [group] | 1 | [channel] | [message] | [goal] | [weekly] | [role] | {{DATE}} | Draft |
+
+Status: Draft, Approved, Sent. Nothing is sent without approval.
 
 ## Group sessions
 

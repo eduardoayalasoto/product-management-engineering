@@ -24,9 +24,9 @@ When the plugin's MCP server `pm-registry` is available, prefer `registry_list`,
 | Critical path | `Yes` or `No`; if `Yes`, a delay moves the final date |
 | Requested on | Date of the original request (and through which channel) |
 | Committed for | Date the supplying team accepted. Without acceptance it stays `—` ("no commitment") |
-| Original date | The first date promised; never overwritten |
+| Original date | The first date the other team committed to; never overwritten, and never the delivery date |
 | Moves | How many times the committed date moved |
-| Status | Requested · Confirmed · At risk · Received · Overdue · Cancelled |
+| Status | Not requested · Requested · Confirmed · At risk · Received · Overdue · Cancelled |
 | Escalate on | Date from which you escalate |
 | Plan if it doesn't arrive | What you do without the input |
 | Evidence | Link or note showing the request, the commitment or the delivery |
@@ -39,6 +39,8 @@ When the plugin's MCP server `pm-registry` is available, prefer `registry_list`,
 4. **Confirm in writing** (email, ticket, meeting note). What was said on a call is logged with the call's date and confirmation is requested.
 5. **Critical-path dependencies** are reviewed at every daily; the rest, every week.
 6. **Closing:** "Received" only with evidence of delivery; record the actual date to measure the supplier's reliability.
+
+`Not requested` is for an item identified as needed but not yet asked of the other team: Requested on stays `—`, and escalation counts from the moment it is requested.
 
 ## Escalation
 

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
 
 SERVER = {"name": "pm-registry", "version": "0.1.0"}
-KINDS = ["risks", "dependencies", "assumptions", "changes", "budget", "sprints", "impediments"]
+KINDS = ["risks", "dependencies", "assumptions", "changes", "budget", "sprints", "impediments", "queue"]
 FIELDS = {k: sorted(core.ALIASES[k]) for k in KINDS}
 ROOT_PROP = {"type": "string", "description": "Project root. Defaults to PM_PROJECT_ROOT or the current directory."}
 CONFIRM_PROP = {"type": "boolean", "description": "false (default) = preview only; true = write the change."}
@@ -53,6 +53,12 @@ TOOLS = [
      "inputSchema": obj({})},
     {"name": "raci_who", "description": "Who to address for a deliverable or decision: accountable, responsible, consulted and informed roles for rows matching the query. Read-only.",
      "inputSchema": obj({"query": {"type": "string", "description": "text contained in the deliverable or decision name"}}, ["query"])},
+    {"name": "skill_criteria", "description": "The closing criteria of a skill: the bullets of its final 'How you can tell it worked' section. Use them to decide whether a run-queue item can be closed. Read-only.",
+     "inputSchema": obj({"skill": {"type": "string", "description": "skill folder name, for example risks"}, "locale": {"type": "string", "description": "optional locale folder, for example es"}}, ["skill"])},
+    {"name": "queue_next", "description": "The next runnable item of the run queue (profile paths.queue): the first Queued item whose dependencies are closed, unless the WIP limit is reached; returns the skill's closing criteria. Read-only.",
+     "inputSchema": obj({})},
+    {"name": "audit_queue", "description": "Mechanical compliance audit of the run queue: stale Running items, Closed without evidence, Closed with open dependencies, Skipped without reason, Blocked without a named blocker, WIP breach, unknown skills, and skills the declared stage normally needs that are not queued. Read-only.",
+     "inputSchema": obj({"today": {"type": "string"}})},
     {"name": "progress_read", "description": "Summarize each progress board listed in the profile (Markdown or CSV tables with a status column): rows, by status, percent done. Read-only.",
      "inputSchema": obj({})},
     {"name": "matrix_read", "description": "Read the deliverables matrix (Markdown or CSV) with a status summary. Read-only.",
@@ -99,6 +105,12 @@ def call(name, a):
         return core.raci_check(root, prof)
     if name == "raci_who":
         return core.raci_who(root, prof, a["query"])
+    if name == "skill_criteria":
+        return core.skill_criteria(a["skill"], a.get("locale"))
+    if name == "queue_next":
+        return core.queue_next(root, prof)
+    if name == "audit_queue":
+        return core.audit_queue(root, prof, _day(a))
     if name == "progress_read":
         return core.progress_read(root, prof)
     if name == "matrix_read":

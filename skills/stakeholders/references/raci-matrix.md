@@ -34,7 +34,7 @@ Use it when: a project starts (charter), a role is added or leaves, a handoff ke
 | Executive report | I | A | R | C | I | I | I |
 | Handover to operations | I | A | C | R | C | R | I |
 
-Adapt the roles and rows; keep the rule of one A.
+Adapt the roles and rows; keep the rule of one A. A sponsor who is accountable for many rows is normal; the check flags overload only when a role is accountable for most rows.
 
 ## Conflicts
 

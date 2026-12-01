@@ -19,13 +19,17 @@ Use it when: preparing a mid-project report, a phase gate or a steering update (
 
 Example line: "Spent 25,000 of 50,000 (50%) at week 4 of 8 (50%); forecast 52,000, 4% over; Amber, caused by an extra external review; decision needed by next review: absorb from contingency or cut one item."
 
+## Figures follow the voice guide
+
+Whether an update shows numbers is decided by the declared voice guide (`.pm/voice.md`, stakeholders section). If it says no figures, the update states the budget status in words (on plan, at risk, over) and the numbers go in an attachment or on request. If it allows figures, the update shows spent, committed and forecast.
+
 ## Rules
 
 1. Cause before impact.
 2. Spend and progress together: a bare percent spent says little.
 3. Cite the register date and the source (`assets/budget-register.md`).
 4. Show contingency used and remaining.
-5. If the audience should not see figures, use the level and the date; keep the detail in an attachment.
+5. If the voice guide says no figures, use the level in words and the date; keep the detail in an attachment.
 6. Never hide an Amber by rounding.
 
 ## By phase

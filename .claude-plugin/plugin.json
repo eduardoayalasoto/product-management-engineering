@@ -1,7 +1,7 @@
 {
   "name": "pm",
   "description": "Product management from idea to operation, for any product: a single entry point that diagnoses the stage, says what is next and what is coming up, plus modules for discovery, definition, strategy, market research, go-to-market, analytics, cadence, risks, dependencies, stakeholders, client governance, quality and launch, measurement, records, capacity and change control, delegation, UI design, writing, legal and privacy, app lifecycle, access control, AI in product and product MCP servers. Includes the pm-registry MCP server.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "Eduardo Ayala", "url": "https://github.com/eduardoayalasoto" },
   "license": "MIT",
   "keywords": ["product-management", "risks", "dependencies", "roadmap", "mcp", "skills"]

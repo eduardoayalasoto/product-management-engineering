@@ -33,7 +33,7 @@ For each stakeholder or group: what they are told, for what purpose, through whi
 
 Fixed structure: greeting · headline of the week · status per area with traffic light · risks with the cause first · focus of next week · courteous close. It is fed by the review and the registers (`/pm:risks`, `/pm:dependencies`, `/pm:records`) and is always left as a draft.
 
-**Figures and names:** the profile's voice rules rule. Defaults: dates yes, figures only if requested, roles instead of names, acronyms explained on first use.
+**Figures and names:** the profile's voice rules rule. Defaults: dates yes, figures only if requested, roles instead of names, acronyms explained on first use. A budget update follows the same rule: figures if the voice guide allows them, budget status in words if not (`/pm:budget`).
 
 ## Two voices
 
@@ -42,7 +42,7 @@ Fixed structure: greeting · headline of the week · status per area with traffi
 | **Documentation** | Plans, artifacts, specifications, boards | Technical-manual style: clear, precise, useful. Second person in guides, impersonal in artifacts. Descriptive titles. What the reader needs first; tables before paragraphs. No punchy slogans, no personal names |
 | **Communication** | Weeklies, emails, team messages | The user's own voice as defined in the profile: warm, courteous, professional. First person plural for team work; greeting and close; no bureaucratic tone |
 
-The concrete voice (language, formality, greeting, sign-off, how many emojis if any) is a **profile setting**. If the profile does not define it, ask once and save the answer in the profile.
+The concrete voice (language, formality, greeting, sign-off, how many emojis if any) is declared in the voice guide `.pm/voice.md`, section "Stakeholders" (path in the profile key `paths.voice`). If it does not exist, run the interview in `/pm:writing` (the voice and tone interview of `/pm:writing`) and save the result there.
 
 ## Ask another team for something
 

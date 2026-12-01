@@ -1,0 +1,9 @@
+{
+  "name": "Equipo de plataforma",
+  "size": 8,
+  "type": "engineering",
+  "projects": [
+    "Reescritura de facturación",
+    "App móvil"
+  ]
+}

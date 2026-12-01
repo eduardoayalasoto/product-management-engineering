@@ -27,6 +27,8 @@ Two rules:
 
 The risk and dependency registers belong to `/pm:risks` and `/pm:dependencies`. The profile's `paths.*` keys say where each register lives. If the profile already points to a document for a topic, use it and add the missing columns; do not create a duplicate.
 
+`log_append` appends a dated section and is meant for narrative logs (session log, decision narrative); table-shaped logs are edited as rows.
+
 A **management or product decision** goes in the decision log. A **technical implementation decision** (framework, library, pattern) goes in its own technical register if the profile has one; do not duplicate across the two.
 
 ## Evidence levels

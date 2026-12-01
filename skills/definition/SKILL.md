@@ -56,7 +56,7 @@ Each outcome carries its metric, dependencies and a window (a period, not an exa
 | `references/outcome-roadmap.md` | converting a feature roadmap into outcomes |
 | `references/prioritization-frameworks.md` | scoring and ranking problems or initiatives |
 | `references/sprint-plan.md` | planning an iteration: capacity, selection, risks, definition of done |
-| `references/project-charter.md` | starting a project or restating its baseline: purpose, scope, out of scope, success criteria, team, budget, approval |
+| `references/project-charter.md` | turning the charter's success criteria, scope and out-of-scope list into stories and the definition of done (the charter itself is in `/pm:project-management`) |
 | `references/test-scenarios.md` | turning criteria into executable tests |
 | `references/sample-data.md` | producing fake data for development, tests or demos |
 | `references/prd-formats.md` | choosing between a full document, one page, a feature brief or an epic, and running the review cycle |

@@ -2,9 +2,9 @@
 
 *Español: [README.es.md](README.es.md)*
 
-> **Translation status.** English (`skills/`) is complete. `es/skills/` covers 13 of the 29 skills with the first version's references; the rest is being translated and will follow in an update.
+> **Languages.** English (`skills/`) is the source. Spanish lives in `locales/es/` and covers every skill. Any other language is a folder in `locales/` and needs no code change: see `/pm:localization`.
 
-A Claude Code plugin (`pm`) that runs product management from idea to operation, for any product, team or client. One command, `/pm:start`, tells you **where the product stands, what is next, and what is coming at you**. Twenty-nine skills cover the rest, and an MCP server reads your registers, meetings and boards so the answers rest on files, not on memory.
+A Claude Code plugin (`pm`) that runs product management from idea to operation, for any product, team or client. One command, `/pm:start`, tells you **where the product stands, what is next, and what is coming at you**. Thirty-one skills cover the rest, and an MCP server reads your registers, meetings and boards so the answers rest on files, not on memory.
 
 It is not tied to a company, a tool or a person. Everything specific to a project lives in a small **profile** inside that project.
 
@@ -41,10 +41,12 @@ It is not tied to a company, a tool or a person. Everything specific to a projec
 | `/pm:scrum` | Scrum theory, roles, every event, artifacts, estimation, velocity forecasting, retro formats, team dynamics and health, product-owner craft |
 | `/pm:budget` | Planned, committed, spent and forecast by phase, variance, spend against timeline, simple earned value, budget in the executive report |
 | `/pm:work-system-setup` | Tracker workflow and fields, automation rules, filters, boards, documentation space, access and permissions, templates, governance; works on plain files, with optional adapters |
+| `/pm:orchestration` | Your PM and auditor: a run queue that decides which skill to invoke, in what order, closes each item against that skill's own closing criteria, and audits compliance |
+| `/pm:localization` | Skills and messages in any language: locale folders, glossary, batch translation, checks, install a localized skills folder |
 
 An agent, `pm-operator`, runs the routine end to end. `/pm:start` also carries **18 end-to-end flows** (discover, research users, strategy, write a PRD, plan a roadmap, sprint, plan a launch, set up metrics, pre-mortem and more) that chain these skills with a defined output; see `skills/start/references/workflows.md`.
 
-Each skill keeps its detail in `references/` (about 360 method files, 44 tested scripts and 38 templates: opportunity trees, PRD, OKRs, prioritization, pre-mortem, release gate, retrospectives, end of life, and so on), so only what you need is loaded.
+Each skill keeps its detail in `references/` (about 370 method files, 44 tested scripts and 38 templates: opportunity trees, PRD, OKRs, prioritization, pre-mortem, release gate, retrospectives, end of life, and so on), so only what you need is loaded.
 
 ## Install
 
@@ -82,6 +84,7 @@ Standard library only; speaks MCP over stdio. Root = `PM_PROJECT_ROOT`, the `roo
 | `meetings_scan` / `meetings_read` / `meetings_log` | Find recent notes, read one with an extraction guide, mark it processed | `meetings_log` only, with confirm |
 | `progress_read` / `matrix_read` | Summarize progress boards and the deliverables matrix (Markdown or CSV) | no |
 | `weekly_data` | Raw facts for the weekly report | no |
+| `skill_criteria` / `queue_next` / `audit_queue` | The closing criteria of a skill; the next runnable item of the run queue (dependencies and WIP limit respected); the mechanical audit of the queue and of stage coverage | no |
 | `budget_summary` | Budget totals by phase, variance, spend against elapsed time, earned-value indices (CPI, SPI) | no |
 | `sprint_metrics` | Velocity, trend, commitment accuracy, commitments above capacity, carry-over | no |
 | `raci_check` / `raci_who` | Validate the RACI matrix (one Accountable per row), and answer "whom do I address for this?" | no |
@@ -89,6 +92,14 @@ Standard library only; speaks MCP over stdio. Root = `PM_PROJECT_ROOT`, the `roo
 Interpretation (what a meeting means, how to word the report) is the model's job, guided by the skills. The server guarantees structure, citations, no duplicates in the ledger, and no silent writes.
 
 Register headers are matched in English and Spanish.
+
+## Your PM: the orchestrator
+
+`pm-orchestrator` is the entry agent. It runs the diagnosis, builds the **run queue** (`registers/queue.md`: one skill per item, with dependencies), runs or delegates one item at a time within a WIP limit, **closes each item against that skill's own "How you can tell it worked" bullets** with evidence, and finishes with a compliance audit: stale or unclosed items, closed without evidence, skipped without reason, blocked without a named blocker, and the skills the declared stage normally needs that nobody queued. It never sends or publishes anything and never invents owners, dates or figures.
+
+## Voice and tone
+
+`/pm:writing` runs an interview for three audiences: the internal team, the product itself, and stakeholders. The answers are saved as `.pm/voice.md`, and every skill that produces text reads it. `/pm:profile-setup` runs it as its fifth batch.
 
 ## Roles, handoffs and a real-world scenario
 
@@ -120,9 +131,9 @@ The skills are plain `SKILL.md` folders, so any agent that reads them can use `s
 ```
 .claude-plugin/    plugin.json, marketplace.json
 .mcp.json          registers the pm-registry server
-skills/            29 skills (English), ~360 reference files, 44 scripts, 38 templates
-es/skills/         Spanish translation of everything under skills/
-agents/            pm-operator and the six project roles
+skills/            31 skills (English), ~370 reference files, 44 scripts, 38 templates
+locales/           one folder per language: translations, runtime.json, glossary (es today)
+agents/            pm-orchestrator (your PM and auditor), pm-operator, the six project roles and the translator
 adapters/          optional notes for connecting a tracker or documentation tool
 mcp/pm_registry/   server.py, core.py
 scripts/           validate.py, scaffold.py, pm_diagnose.py

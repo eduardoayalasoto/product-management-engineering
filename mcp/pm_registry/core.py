@@ -91,6 +91,13 @@ ALIASES["impediments"] = {
     "escalated_to": ["escalated to", "escalado a"], "escalated_on": ["escalated on", "escalado el"],
     "resolved_on": ["resolved on", "resuelto el"], "status": ["status", "estado"], "resolution": ["resolution", "resolución"],
 }
+ALIASES["queue"] = {
+    "id": ["id"], "skill": ["skill", "habilidad"], "purpose": ["purpose", "propósito"], "depends_on": ["depends on", "depende de"],
+    "inputs": ["inputs", "insumos"], "expected": ["expected output", "resultado esperado"],
+    "evidence": ["closing evidence", "evidencia de cierre"], "status": ["status", "estado"],
+    "queued_on": ["queued on", "en cola desde"], "started_on": ["started on", "iniciado el"],
+    "closed_on": ["closed on", "cerrado el"], "owner": ["owner", "dueño"],
+}
 REQUIRED = {
     "risks": ["id", "score", "status"],
     "dependencies": ["id", "committed_for", "status"],
@@ -99,16 +106,18 @@ REQUIRED = {
     "budget": ["id", "planned", "spent", "status"],
     "sprints": ["id", "committed", "completed"],
     "impediments": ["id", "impediment", "status"],
+    "queue": ["id", "skill", "status"],
 }
-PREFIX = {"risks": "R", "dependencies": "D", "assumptions": "S", "changes": "C", "budget": "B", "impediments": "I"}
+PREFIX = {"risks": "R", "dependencies": "D", "assumptions": "S", "changes": "C", "budget": "B", "impediments": "I", "queue": "Q"}
 CLOSED = {
     "risks": {"closed", "cerrado", "accepted", "aceptado"},
     "dependencies": {"received", "recibida", "cancelled", "cancelada"},
     "assumptions": {"validated", "validado", "refuted", "refutado"},
     "changes": {"approved", "aprobado", "rejected", "rechazado", "applied", "aplicado", "deferred", "diferido"},
-    "budget": {"cancelled", "cancelado"},
+    "budget": {"cancelled", "cancelado", "cancelada"},
     "sprints": set(),
     "impediments": {"resolved", "resuelto", "dropped", "descartado"},
+    "queue": {"closed", "cerrado", "skipped", "omitido"},
 }
 DONE_WORDS = {"done", "complete", "completed", "terminado", "terminada", "hecho", "listo", "closed", "cerrado", "✅", "validated", "validado"}
 YES = {"yes", "sí", "si", "y"}
@@ -142,7 +151,13 @@ MSG = {
         "ms_soon": "Milestone «{n}» on {d} (in {k} d); confirmed by: {c}", "ms_past": "Milestone «{n}» from {d} has passed and is not marked done in the profile: verify",
         "raci_noa": "RACI row «{r}»: {n} accountable roles (needs exactly one)", "raci_nor": "RACI row «{r}»: no responsible role",
         "raci_idle": "RACI role «{r}» has no R, A, C or I in any row", "raci_heavy": "RACI role «{r}» is accountable for {n} rows (overloaded?)",
-        "no_register": "Register not found: {p}", "budget": "Budget", "delivery": "Delivery and blockers",
+        "q_stale": "Queue {id} ({s}): Running since {d} ({n} d)", "q_noev": "Queue {id} ({s}): Closed without closing evidence",
+        "q_dep": "Queue {id} ({s}): Closed while {dep} is not closed", "q_skip": "Queue {id} ({s}): Skipped without a reason",
+        "q_block": "Queue {id} ({s}): Blocked with no blocker named (use Depends on or the evidence field)",
+        "q_wip": "{n} items are Running at once (limit {k})", "q_unknown": "Queue {id}: skill «{s}» does not exist in the plugin",
+        "q_dates": "Queue {id} ({s}): {what} date is missing", "q_stage": "Stage «{st}» normally needs /pm:{s}: it is not in the queue",
+        "q_next": "Next runnable: {id} ({s})",
+        "no_register": "Register not found: {p}", "budget": "Budget", "queue": "Run queue", "delivery": "Delivery and blockers",
         "bud_over": "Forecast {f} exceeds the planned budget {p} by {d} ({pc}%)",
         "bud_ahead": "Spending is ahead of the schedule: {s}% of the budget spent with {e}% of the time elapsed",
         "bud_cpi": "Cost performance index (CPI) is {v}: each unit spent delivers {v} units of planned value",
@@ -181,7 +196,13 @@ MSG = {
         "ms_soon": "Hito «{n}» el {d} (en {k} d); lo confirma: {c}", "ms_past": "Hito «{n}» del {d} ya pasó y no está marcado cumplido en el perfil: verificar",
         "raci_noa": "Fila RACI «{r}»: {n} roles con A (debe haber exactamente uno)", "raci_nor": "Fila RACI «{r}»: sin rol responsable (R)",
         "raci_idle": "El rol RACI «{r}» no tiene R, A, C ni I en ninguna fila", "raci_heavy": "El rol RACI «{r}» es responsable final (A) de {n} filas (¿sobrecargado?)",
-        "no_register": "No existe el registro: {p}", "budget": "Presupuesto", "delivery": "Entrega e impedimentos",
+        "q_stale": "Cola {id} ({s}): En ejecución desde {d} ({n} d)", "q_noev": "Cola {id} ({s}): Cerrado sin evidencia de cierre",
+        "q_dep": "Cola {id} ({s}): Cerrado mientras {dep} no está cerrado", "q_skip": "Cola {id} ({s}): Omitido sin motivo",
+        "q_block": "Cola {id} ({s}): Bloqueado sin bloqueo nombrado (usa Depende de o el campo de evidencia)",
+        "q_wip": "{n} elementos en ejecución a la vez (límite {k})", "q_unknown": "Cola {id}: la skill «{s}» no existe en el plugin",
+        "q_dates": "Cola {id} ({s}): falta la fecha de {what}", "q_stage": "La etapa «{st}» normalmente necesita /pm:{s}: no está en la cola",
+        "q_next": "Siguiente ejecutable: {id} ({s})",
+        "no_register": "No existe el registro: {p}", "budget": "Presupuesto", "queue": "Fila de ejecución", "delivery": "Entrega e impedimentos",
         "bud_over": "El pronóstico {f} supera el presupuesto planeado {p} por {d} ({pc}%)",
         "bud_ahead": "El gasto va por delante del calendario: {s}% del presupuesto gastado con {e}% del tiempo transcurrido",
         "bud_cpi": "El índice de desempeño de costo (CPI) es {v}: cada unidad gastada entrega {v} de valor planeado",
@@ -239,7 +260,12 @@ def load_profile(root: Path) -> dict:
 
 
 def lang_of(profile: dict) -> str:
-    return profile.get("language", "en") if profile.get("language", "en") in MSG else "en"
+    """Locale code of the profile: exact match (pt-BR), else its base language (pt), else English."""
+    lang = str(profile.get("language", "en"))
+    if lang in MSG:
+        return lang
+    base = lang.split("-")[0]
+    return base if base in MSG else "en"
 
 
 # ----------------------------------------------------------------------------
@@ -450,7 +476,8 @@ def registry_update(root, profile, kind, row_id, fields, confirm=False):
                     changes["moves"] = "1"
             if "original_date" in cm and is_empty(before.get("original_date")):
                 changes["original_date"] = old
-        elif is_empty(old) and "original_date" in cm and is_empty(before.get("original_date")):
+        elif (is_empty(old) and "original_date" in cm and is_empty(before.get("original_date"))
+              and norm(changes.get("status") or before.get("status")) not in CLOSED["dependencies"]):
             changes["original_date"] = changes["committed_for"]
     merged = {**before, **changes}
     if kind == "risks" and ("p" in changes or "i" in changes):
@@ -492,7 +519,7 @@ def diagnose(root: Path, profile: dict, today: dt.date | None = None) -> dict:
     today = today or dt.date.today()
     L = MSG[lang_of(profile)]
     horizon = int(profile.get("anticipation_horizon_days", 14))
-    out = {k: [] for k in ("overdue", "escalate", "coming", "critical", "recurring", "milestones", "calendar", "ceremonies", "defects", "notices", "budget", "delivery")}
+    out = {k: [] for k in ("overdue", "escalate", "coming", "critical", "recurring", "milestones", "calendar", "ceremonies", "defects", "notices", "budget", "delivery", "queue")}
     out["counts"] = {"risks": 0, "dependencies": 0}
     paths = profile.get("paths") or {}
 
@@ -573,6 +600,7 @@ def diagnose(root: Path, profile: dict, today: dt.date | None = None) -> dict:
                 if is_empty(r.get("evidence")):
                     out["defects"].append(L["dep_noev"].format(id=did))
 
+    _queue_flags(root, profile, today, L, out)
     _raci_flags(root, profile, L, out)
     _impediments(root, profile, today, L, out)
     _budget_flags(root, profile, today, L, out)
@@ -602,9 +630,24 @@ def _ceremonies(root, profile, today, L, out):
     plans = latest(c.get("planning_dir"), c.get("planning_pattern"))
     revs = latest(c.get("review_dir"), c.get("review_pattern"))
     monday = today - dt.timedelta(days=today.weekday())
+    start = parse_date(((profile.get("timeline") or {}).get("start")) or "")
+    start_monday = start - dt.timedelta(days=start.weekday()) if start else None
+    sprint_weeks = max(1, int(c.get("sprint_weeks", 1) or 1))
+
+    def week_index(m):
+        return None if start_monday is None else (m - start_monday).days // 7
+
+    def planning_expected(m):
+        i = week_index(m)
+        return True if i is None else (i >= 0 and i % sprint_weeks == 0)
+
+    def review_expected(m):
+        i = week_index(m)
+        return True if i is None else (i >= 0 and i % sprint_weeks == sprint_weeks - 1)
+
     if plans:
         out["ceremonies"].append(L["last_planning"].format(n=plans[-1][1], d=plans[-1][0]))
-        if today >= monday + dt.timedelta(days=c.get("planning_day", 0)) and plans[-1][0] < monday:
+        if planning_expected(monday) and today >= monday + dt.timedelta(days=c.get("planning_day", 0)) and plans[-1][0] < monday:
             out["overdue"].append(L["no_planning"].format(d=monday, l=plans[-1][0]))
     elif plans is not None:
         out["notices"].append(L["no_planning_found"])
@@ -612,7 +655,7 @@ def _ceremonies(root, profile, today, L, out):
         out["ceremonies"].append(L["last_review"].format(n=revs[-1][1], d=revs[-1][0]))
     if revs is not None:
         prev = monday - dt.timedelta(days=7)
-        if today > prev + dt.timedelta(days=c.get("review_day", 4)) and not any(prev <= d <= prev + dt.timedelta(days=6) for d, _ in revs):
+        if review_expected(prev) and today > prev + dt.timedelta(days=c.get("review_day", 4)) and not any(prev <= d <= prev + dt.timedelta(days=6) for d, _ in revs):
             out["overdue"].append(L["no_review_week"].format(d=prev))
     if plans:
         for idx in [c.get("index")] + list(c.get("extra_indexes") or []):
@@ -653,11 +696,173 @@ def render_diagnosis(out, profile, today):
              f"{L['read']}: {out['counts']['risks']} · {L['read_d']}: {out['counts']['dependencies']}"]
     for key, title in (("overdue", "overdue"), ("escalate", "escalate"), ("coming", "coming"), ("critical", "critical"),
                        ("recurring", "recurring"), ("milestones", "milestones"), ("calendar", "calendar"),
-                       ("ceremonies", "ceremonies"), ("budget", "budget"), ("delivery", "delivery"),
+                       ("ceremonies", "ceremonies"), ("budget", "budget"), ("delivery", "delivery"), ("queue", "queue"),
                        ("defects", "defects"), ("notices", "notices")):
         items = out[key]
         lines += ["", f"## {L[title]} ({len(items)})"] + ([f"- {x}" for x in items] if items else [f"- {L['nothing']}"])
     return "\n".join(lines)
+
+
+# ----------------------------------------------------------------------------
+# Orchestration: skill criteria, run queue, audit
+# ----------------------------------------------------------------------------
+STAGE_SKILLS = {
+    "discover": ["discovery", "market-research"],
+    "define": ["definition", "strategy", "project-management", "stakeholders"],
+    "plan": ["project-management", "risks", "dependencies", "budget", "capacity-changes", "work-system-setup"],
+    "build": ["cadence", "scrum", "risks", "dependencies", "quality-launch"],
+    "validate": ["quality-launch", "stakeholders", "records"],
+    "launch": ["quality-launch", "go-to-market", "app-lifecycle", "risks"],
+    "operate": ["measure-operate", "analytics"],
+}
+STAGE_ALIASES = {"descubrir": "discover", "definir": "define", "planear": "plan", "construir": "build",
+                 "validar": "validate", "lanzar": "launch", "operar": "operate"}
+CLOSING_HEADINGS = ("how you can tell it worked", "cómo saber que funcionó")
+
+
+def plugin_root():
+    return Path(__file__).resolve().parents[2]
+
+
+def skills_dir():
+    return plugin_root() / "skills"
+
+
+def known_skills():
+    d = skills_dir()
+    return sorted(p.name for p in d.iterdir() if (p / "SKILL.md").exists()) if d.exists() else []
+
+
+def skill_criteria(skill, locale=None):
+    """The closing criteria of a skill: the bullets under its final 'How you can tell it worked' section."""
+    if not re.fullmatch(r"[a-z0-9-]+", skill or ""):
+        return {"error": "invalid skill name"}
+    candidates = []
+    if locale:
+        candidates += [plugin_root() / "locales" / locale / "skills" / skill / "SKILL.md",
+                       plugin_root() / locale / "skills" / skill / "SKILL.md"]
+    candidates.append(skills_dir() / skill / "SKILL.md")
+    path = next((c for c in candidates if c.exists()), None)
+    if path is None:
+        return {"error": f"skill not found: {skill}", "known": known_skills()}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next((i for i, l in enumerate(lines) if l.startswith("## ") and norm(l[3:]) in CLOSING_HEADINGS), None)
+    if start is None:
+        return {"skill": skill, "criteria": [], "note": "no closing section", "path": str(path)}
+    crit = []
+    for l in lines[start + 1:]:
+        if l.startswith("## "):
+            break
+        s = l.strip()
+        if s.startswith(("- ", "* ")):
+            crit.append(s[2:].strip())
+        elif crit and s and not s.startswith(("-", "*")) and l.startswith("  "):
+            crit[-1] += " " + s
+    return {"skill": skill, "criteria": crit, "path": str(path)}
+
+
+def _queue_rows(root, profile):
+    rows = _optional_rows(root, profile, "queue")
+    return rows
+
+
+def _wip_limit(profile):
+    return int((profile.get("orchestration") or {}).get("wip_limit", 3))
+
+
+def queue_next(root, profile):
+    rows = _queue_rows(root, profile)
+    if rows is None:
+        return {"error": "the profile has no paths.queue or the file is missing"}
+    status = {r["id"]: norm(r.get("status")) for r in rows}
+    running = [r for r in rows if norm(r.get("status")) in ("running", "en ejecución")]
+    limit = _wip_limit(profile)
+    out = {"running": [r["id"] for r in running], "wip_limit": limit}
+    if len(running) >= limit:
+        out["next"], out["reason"] = None, f"WIP limit reached ({len(running)}/{limit}); close something first"
+        return out
+    for r in rows:
+        if norm(r.get("status")) not in ("queued", "en cola"):
+            continue
+        deps = [d.strip() for d in re.split(r"[,; ]+", r.get("depends_on") or "") if re.fullmatch(r"Q-\d+", d.strip())]
+        open_deps = [d for d in deps if status.get(d) not in ("closed", "cerrado", "skipped", "omitido")]
+        if open_deps:
+            continue
+        out["next"] = {k: v for k, v in r.items() if k != "_line"}
+        out["criteria"] = skill_criteria((r.get("skill") or "").strip().lstrip("/").replace("pm:", ""))
+        out["reason"] = "first Queued item whose dependencies are closed"
+        return out
+    out["next"], out["reason"] = None, "no Queued item is runnable (empty queue or open dependencies)"
+    return out
+
+
+def audit_queue(root, profile, today=None):
+    today = today or dt.date.today()
+    rows = _queue_rows(root, profile)
+    if rows is None:
+        return {"error": "the profile has no paths.queue or the file is missing"}
+    lang = lang_of(profile)
+    L = MSG[lang]
+    findings = []
+    known = set(known_skills())
+    ids = {r["id"]: r for r in rows}
+    stale_days = int((profile.get("orchestration") or {}).get("stale_days", 3))
+
+    def add(sev, key, **kw):
+        findings.append({"severity": sev, "text": L[key].format(**kw)})
+
+    running = 0
+    for r in rows:
+        rid, sk = r.get("id", "?"), (r.get("skill") or "").strip().lstrip("/").replace("pm:", "")
+        st = norm(r.get("status"))
+        if sk and known and sk not in known:
+            add("high", "q_unknown", id=rid, s=sk)
+        if st in ("running", "en ejecución"):
+            running += 1
+            started = parse_date(r.get("started_on"))
+            if started is None:
+                add("medium", "q_dates", id=rid, s=sk, what="started")
+            elif (today - started).days > stale_days:
+                add("medium", "q_stale", id=rid, s=sk, d=started, n=(today - started).days)
+        if st in ("closed", "cerrado"):
+            if is_empty(r.get("evidence")):
+                add("high", "q_noev", id=rid, s=sk)
+            if parse_date(r.get("closed_on")) is None:
+                add("medium", "q_dates", id=rid, s=sk, what="closed")
+            for d in re.findall(r"Q-\d+", r.get("depends_on") or ""):
+                dep = ids.get(d)
+                if dep is not None and norm(dep.get("status")) not in ("closed", "cerrado", "skipped", "omitido"):
+                    add("high", "q_dep", id=rid, s=sk, dep=d)
+        if st in ("skipped", "omitido") and is_empty(r.get("evidence")):
+            add("medium", "q_skip", id=rid, s=sk)
+        if st in ("blocked", "bloqueado") and is_empty(r.get("depends_on")) and is_empty(r.get("evidence")):
+            add("medium", "q_block", id=rid, s=sk)
+    limit = _wip_limit(profile)
+    if running > limit:
+        add("medium", "q_wip", n=running, k=limit)
+    stage = norm(profile.get("current_stage"))
+    stage = STAGE_ALIASES.get(stage, stage)
+    present = {(r.get("skill") or "").strip().lstrip("/").replace("pm:", "") for r in rows}
+    for need in STAGE_SKILLS.get(stage, []):
+        if need not in present:
+            add("low", "q_stage", st=stage, s=need)
+    order = {"high": 0, "medium": 1, "low": 2}
+    findings.sort(key=lambda f: order[f["severity"]])
+    counts = {s: sum(1 for f in findings if f["severity"] == s) for s in order}
+    return {"findings": findings, "counts": counts, "items": len(rows), "ok": not findings}
+
+
+def _queue_flags(root, profile, today, L, out):
+    if not (profile.get("paths") or {}).get("queue"):
+        return
+    a = audit_queue(root, profile, today)
+    if "error" in a:
+        out["notices"].append(L["no_register"].format(p=(profile.get("paths") or {}).get("queue")))
+        return
+    out["queue"].extend(f["text"] for f in a["findings"])
+    n = queue_next(root, profile)
+    if n.get("next"):
+        out["queue"].append(L["q_next"].format(id=n["next"]["id"], s=n["next"].get("skill")))
 
 
 # ----------------------------------------------------------------------------
@@ -713,7 +918,7 @@ def raci_check(root, profile):
     for role, c in per_role.items():
         if not any(c.values()):
             issues.append({"role": role, "problem": "idle"})
-        if c["A"] > 5:
+        if c["A"] > max(5, 0.6 * len(tab["rows"])):
             issues.append({"role": role, "problem": "overloaded", "accountable_rows": c["A"]})
     return {"rows": len(tab["rows"]), "roles": tab["roles"], "per_role": per_role, "issues": issues, "ok": not issues}
 
@@ -765,6 +970,14 @@ def num(v):
         return float(s) if s not in ("", "-", ".") else 0.0
     except ValueError:
         return 0.0
+
+
+def numopt(v):
+    """Like num, but an empty cell, a dash or a placeholder is None (unknown), not zero."""
+    s = (v or "").strip()
+    if norm(s) in ("", "—", "-", "n/a", "tbd") or s.startswith("["):
+        return None
+    return num(s)
 
 
 def _optional_rows(root, profile, kind):
@@ -841,11 +1054,12 @@ def sprint_metrics(root, profile):
         return {"error": "the profile has no paths.sprints or the file is missing"}
     items, vel = [], []
     for r in rows:
-        cap, com, done = num(r.get("capacity")), num(r.get("committed")), num(r.get("completed"))
-        items.append({"sprint": r.get("id"), "capacity": cap, "committed": com, "completed": done,
-                      "over_capacity": bool(cap and com > cap), "commitment_accuracy": round(100 * done / com, 1) if com else None,
+        cap, com, done = num(r.get("capacity")), num(r.get("committed")), numopt(r.get("completed"))
+        items.append({"sprint": r.get("id"), "capacity": cap, "committed": com, "completed": done, "in_progress": done is None,
+                      "over_capacity": bool(cap and com > cap),
+                      "commitment_accuracy": round(100 * done / com, 1) if (com and done is not None) else None,
                       "carried_over": num(r.get("carried_over")), "health": r.get("health")})
-        if done or norm(r.get("health")):
+        if done is not None:
             vel.append(done)
     out = {"sprints": items, "velocity": vel}
     if vel:
@@ -865,7 +1079,7 @@ def _sprint_flags(root, profile, L, out):
     for s in m["sprints"]:
         if s["over_capacity"]:
             out["delivery"].append(L["sp_over"].format(id=s["sprint"], c=s["committed"], k=s["capacity"]))
-        if s["commitment_accuracy"] is not None and s["commitment_accuracy"] < 80 and s["completed"]:
+        if s["commitment_accuracy"] is not None and s["commitment_accuracy"] < 80 and s["completed"] is not None:
             out["delivery"].append(L["sp_acc"].format(id=s["sprint"], a=s["commitment_accuracy"], d=s["completed"], c=s["committed"]))
     if m.get("trend") in ("up", "down"):
         out["delivery"].append(L["sp_trend"].format(v=m["trend"], l=m["velocity"][-1], a=m["average_velocity"]))
@@ -1021,7 +1235,7 @@ def weekly_data(root, profile, today=None):
         data["progress"] = progress_read(root, profile)["boards"]
     except Exception as e:  # noqa: BLE001
         data["progress"] = [{"error": str(e)}]
-    data["budget_flags"], data["delivery_flags"] = diag["budget"], diag["delivery"]
+    data["budget_flags"], data["delivery_flags"], data["queue_flags"] = diag["budget"], diag["delivery"], diag["queue"]
     for key, fn in (("budget_summary", lambda: budget_summary(root, profile, today)), ("sprint_metrics", lambda: sprint_metrics(root, profile))):
         try:
             data[key] = fn()
@@ -1039,3 +1253,58 @@ def weekly_data(root, profile, today=None):
     data["note"] = ("Raw facts for the weekly report. Compose it with /pm:stakeholders (structure and voice) and /pm:cadence "
                     "(traffic-light criteria). The traffic light is proposed by you and decided by the user. Draft only.")
     return data
+
+
+# ----------------------------------------------------------------------------
+# Locales: a language is a folder locales/<code>/ with a runtime.json (no code change needed)
+# ----------------------------------------------------------------------------
+def load_locales(base):
+    """Merge every <base>/<code>/runtime.json into the message catalogs and the header aliases.
+
+    runtime.json keys: messages, aliases{kind{field:[names]}}, level_names, critical_tag,
+    closed_statuses{kind:[...]}, yes_words, done_words. Missing keys fall back to English.
+    Returns the list of language codes loaded.
+    """
+    loaded = []
+    base = Path(base)
+    if not base.exists():
+        return loaded
+    for rt in sorted(base.glob("*/runtime.json")):
+        lang = rt.parent.name
+        try:
+            data = json.loads(rt.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        cat = dict(MSG.get(lang) or MSG["en"])
+        cat.update({k: v for k, v in (data.get("messages") or {}).items() if k in MSG["en"] and isinstance(v, str) and v})
+        MSG[lang] = cat
+        for kind, fields in (data.get("aliases") or {}).items():
+            if kind not in ALIASES:
+                continue
+            for field, names in fields.items():
+                lst = ALIASES[kind].setdefault(field, [])
+                for n in names:
+                    n = norm(n)
+                    if n and n not in lst:
+                        lst.append(n)
+        if data.get("level_names"):
+            LEVEL_TXT[lang] = {**LEVEL_TXT["en"], **data["level_names"]}
+        if data.get("critical_tag"):
+            CRIT_TAG[lang] = data["critical_tag"]
+        for kind, names in (data.get("closed_statuses") or {}).items():
+            if kind in CLOSED:
+                CLOSED[kind] |= {norm(n) for n in names}
+        YES.update(norm(w) for w in data.get("yes_words") or [])
+        DONE_WORDS.update(norm(w) for w in data.get("done_words") or [])
+        loaded.append(lang)
+    return loaded
+
+
+def _default_locales():
+    import os
+    for d in (plugin_root() / "locales", os.environ.get("PM_LOCALES_DIR")):
+        if d:
+            load_locales(d)
+
+
+_default_locales()

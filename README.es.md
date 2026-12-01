@@ -2,9 +2,9 @@
 
 *English: [README.md](README.md)*
 
-> **Estado de la traducción.** El inglés (`skills/`) es la versión completa. `es/skills/` traduce 13 de las 29 skills con todas sus referencias de la primera versión; el resto se está traduciendo y llegará en una actualización. Las skills nuevas funcionan igual en inglés.
+> **Idiomas.** El inglés (`skills/`) es la fuente. El español vive en `locales/es/` y cubre todas las skills. Cualquier otro idioma es una carpeta en `locales/` y no requiere cambiar código: ver `/pm:localization`.
 
-Un plugin de Claude Code (`pm`) que lleva la gestión de producto de la idea a la operación, para cualquier producto, equipo o cliente. Un comando, `/pm:start`, te dice **en qué punto está el producto, qué sigue y qué se te viene encima**. Veintinueve skills cubren el resto, y un servidor MCP lee tus registros, reuniones y tableros para que las respuestas se apoyen en archivos y no en la memoria.
+Un plugin de Claude Code (`pm`) que lleva la gestión de producto de la idea a la operación, para cualquier producto, equipo o cliente. Un comando, `/pm:start`, te dice **en qué punto está el producto, qué sigue y qué se te viene encima**. Treinta y una skills cubren el resto, y un servidor MCP lee tus registros, reuniones y tableros para que las respuestas se apoyen en archivos y no en la memoria.
 
 No depende de una empresa, una herramienta ni una persona. Lo propio de cada proyecto vive en un **perfil** pequeño dentro de ese proyecto.
 
@@ -41,10 +41,12 @@ No depende de una empresa, una herramienta ni una persona. Lo propio de cada pro
 | `/pm:scrum` | Teoría de Scrum, roles, cada evento, artefactos, estimación, pronóstico de velocidad, formatos de retro, dinámica y salud del equipo, oficio del product owner |
 | `/pm:budget` | Planeado, comprometido, gastado y pronóstico por fase, variación, gasto contra calendario, valor ganado simple, presupuesto en el reporte ejecutivo |
 | `/pm:work-system-setup` | Flujo y campos del gestor de tareas, reglas de automatización, filtros, tableros, espacio de documentación, accesos y permisos, plantillas, gobierno; funciona con archivos y con adaptadores opcionales |
+| `/pm:orchestration` | Tu PM y auditor: una fila de ejecución que decide qué skill invocar y en qué orden, cierra cada elemento contra los criterios de cierre de esa skill y audita el cumplimiento |
+| `/pm:localization` | Skills y mensajes en cualquier idioma: carpetas por idioma, glosario, traducción por lotes, verificaciones e instalación de una carpeta de skills localizada |
 
 El agente `pm-operator` lleva la rutina completa. `/pm:start` incluye además **18 flujos de punta a punta** (descubrir, investigar usuarios, estrategia, escribir un PRD, planear un roadmap, sprint, planear un lanzamiento, configurar métricas, pre-mortem y más) que encadenan estas skills con un resultado definido; ver `skills/start/references/workflows.md`.
 
-Cada skill guarda su detalle en `references/` (unos 360 archivos de método, 44 scripts probados y 38 plantillas: árbol de oportunidades, PRD, OKR, priorización, pre-mortem, compuerta de lanzamiento, retrospectivas, fin de vida y más), así solo se carga lo que necesitas.
+Cada skill guarda su detalle en `references/` (unos 370 archivos de método, 44 scripts probados y 38 plantillas: árbol de oportunidades, PRD, OKR, priorización, pre-mortem, compuerta de lanzamiento, retrospectivas, fin de vida y más), así solo se carga lo que necesitas.
 
 ## Instalación
 
@@ -82,6 +84,7 @@ Solo biblioteca estándar; habla MCP por stdio. La raíz es `PM_PROJECT_ROOT`, e
 | `meetings_scan` / `meetings_read` / `meetings_log` | Encuentra notas recientes, lee una con una guía de extracción, la marca como procesada | solo `meetings_log`, con confirmación |
 | `progress_read` / `matrix_read` | Resume tableros de avance y la matriz de entregables (Markdown o CSV) | no |
 | `weekly_data` | Datos en bruto para el reporte semanal | no |
+| `skill_criteria` / `queue_next` / `audit_queue` | Los criterios de cierre de una skill; el siguiente elemento ejecutable de la fila (respeta dependencias y límite de trabajo en curso); la auditoría mecánica de la fila y de la cobertura de la etapa | no |
 | `budget_summary` | Totales de presupuesto por fase, variación, gasto contra el tiempo transcurrido, índices de valor ganado (CPI, SPI) | no |
 | `sprint_metrics` | Velocidad, tendencia, exactitud del compromiso, compromisos por encima de la capacidad, arrastre | no |
 | `raci_check` / `raci_who` | Valida la matriz RACI (un solo A por fila) y responde «¿a quién me dirijo para esto?» | no |
@@ -89,6 +92,14 @@ Solo biblioteca estándar; habla MCP por stdio. La raíz es `PM_PROJECT_ROOT`, e
 La interpretación (qué significa una reunión, cómo redactar el reporte) la hace el modelo, guiado por las skills. El servidor garantiza estructura, citas, ningún duplicado en la bitácora y ninguna escritura silenciosa.
 
 Los encabezados de los registros se reconocen en inglés y en español.
+
+## Tu PM: el orquestador
+
+`pm-orchestrator` es el agente de entrada. Corre el diagnóstico, arma la **fila de ejecución** (`registers/queue.md`: una skill por elemento, con dependencias), ejecuta o delega un elemento a la vez dentro de un límite de trabajo en curso, **cierra cada elemento contra los puntos de «Cómo saber que funcionó» de esa skill** con evidencia, y termina con una auditoría de cumplimiento: elementos viejos o sin cerrar, cerrados sin evidencia, omitidos sin motivo, bloqueados sin un bloqueo nombrado, y las skills que la etapa declarada normalmente necesita y nadie puso en la fila. Nunca envía ni publica nada y nunca inventa dueños, fechas ni cifras.
+
+## Voz y tono
+
+`/pm:writing` hace una entrevista para tres audiencias: el equipo interno, el producto mismo y los interesados. Las respuestas se guardan en `.pm/voice.md`, y toda skill que produce texto la lee. `/pm:profile-setup` la corre como su quinto bloque.
 
 ## Roles, traspasos y un escenario real
 
@@ -120,9 +131,9 @@ Las skills son carpetas `SKILL.md` normales, así que cualquier agente que las l
 ```
 .claude-plugin/    plugin.json, marketplace.json
 .mcp.json          registra el servidor pm-registry
-skills/            29 skills (inglés), ~360 archivos de referencia, 44 scripts, 38 plantillas
-es/skills/         traducción al español
-agents/            pm-operator y los seis roles de proyecto
+skills/            31 skills (inglés), ~370 archivos de referencia, 44 scripts, 38 plantillas
+locales/           una carpeta por idioma: traducciones, runtime.json, glosario (hoy es)
+agents/            pm-orchestrator (tu PM y auditor), pm-operator, los seis roles de proyecto y el traductor
 adapters/          notas opcionales para conectar un gestor de tareas o de documentación
 mcp/pm_registry/   server.py, core.py
 scripts/           validate.py, scaffold.py, pm_diagnose.py

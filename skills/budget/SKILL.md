@@ -52,4 +52,4 @@ Template: `assets/budget-register.md`.
 - Every row has an owner and a status, and the register date is within the last review period.
 - Variance and burn rate are computed at each review and the reaction is written next to them.
 - Every change to the approved budget has a recorded approval.
-- The executive update shows spent, committed and forecast against the total, with the register date.
+- The executive update shows spent, committed and forecast against the total, with the register date, unless the declared stakeholder voice (`.pm/voice.md`) says no figures: then it states the budget status in words and the numbers go in an attachment (`references/budget-reporting.md`).

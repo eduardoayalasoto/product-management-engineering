@@ -34,6 +34,7 @@ The facilitator proposes the color with the criterion row that justifies it; the
 - Velocity rising with quality steady is improvement; velocity rising with escaped defects rising is a trade.
 - A change in team size, estimate scale or holidays resets the baseline; note it in the register.
 - Record each sprint in the sprint register (template in `/pm:work-system-setup`) so trends can be computed from files.
+- While a sprint is running, leave Completed and Health as `—`. Velocity and commitment accuracy are computed only for sprints with a recorded Completed value; a sprint without one is shown as "in progress", never as zero.
 
 ## Cautions against gaming
 
