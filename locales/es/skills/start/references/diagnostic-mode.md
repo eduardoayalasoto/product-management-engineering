@@ -15,7 +15,8 @@ Esto es lo que `/pm:start` ejecuta sin argumento. Responde: dónde estamos, qué
    - el registro de trabajo y el registro de decisiones (final del archivo);
    - las notas de reunión de los últimos días (`paths.meetings_dir`, con `meetings_scan` / `meetings_read`);
    - las tareas abiertas de tu gestor de tareas, si el perfil nombra uno.
-4. Si una fuente no se puede leer (permisos, herramienta caída), dilo en el diagnóstico y continúa. No completes de memoria.
+4. Si el producto tiene un `INDEX.md` de carpetas, corre `folder_standard.py audit` (`/pm:folders`) y lleva sus errores y candidatas a archivar al diagnóstico como acciones de mantenimiento.
+5. Si una fuente no se puede leer (permisos, herramienta caída), dilo en el diagnóstico y continúa. No completes de memoria.
 
 ### 2. Extraer lo nuevo
 

@@ -131,7 +131,7 @@ Las skills son carpetas `SKILL.md` normales, así que cualquier agente que las l
 ```
 .claude-plugin/    plugin.json, marketplace.json
 .mcp.json          registra el servidor pm-registry
-skills/            31 skills (inglés), ~370 archivos de referencia, 44 scripts, 38 plantillas
+skills/            32 skills (inglés), ~370 archivos de referencia, 44 scripts, 38 plantillas
 locales/           una carpeta por idioma: traducciones, runtime.json, glosario (hoy es)
 agents/            pm-orchestrator (tu PM y auditor), pm-operator, los seis roles de proyecto y el traductor
 adapters/          notas opcionales para conectar un gestor de tareas o de documentación

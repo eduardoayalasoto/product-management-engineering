@@ -28,7 +28,7 @@ EXPECTED = ["start", "discovery", "definition", "cadence", "risks", "dependencie
             "quality-launch", "measure-operate", "records", "capacity-changes", "profile-setup",
             "strategy", "market-research", "go-to-market", "analytics", "delegation",
             "ui-design", "writing", "legal-privacy", "app-lifecycle", "access-control", "ai-in-product", "product-mcp",
-            "budget", "work-system-setup", "project-management", "scrum", "orchestration", "localization"]
+            "budget", "work-system-setup", "project-management", "scrum", "orchestration", "localization", "folders"]
 errors, warnings = [], []
 KNOWN_KINDS = {"risks", "dependencies", "assumptions", "changes", "budget", "sprints", "impediments", "queue"}
 

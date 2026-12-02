@@ -131,7 +131,7 @@ The skills are plain `SKILL.md` folders, so any agent that reads them can use `s
 ```
 .claude-plugin/    plugin.json, marketplace.json
 .mcp.json          registers the pm-registry server
-skills/            31 skills (English), ~370 reference files, 44 scripts, 38 templates
+skills/            32 skills (English), ~370 reference files, 44 scripts, 38 templates
 locales/           one folder per language: translations, runtime.json, glossary (es today)
 agents/            pm-orchestrator (your PM and auditor), pm-operator, the six project roles and the translator
 adapters/          optional notes for connecting a tracker or documentation tool

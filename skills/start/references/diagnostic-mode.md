@@ -15,7 +15,8 @@ This is what `/pm:start` runs with no argument. It answers: where are we, what i
    - the work log and the decision register (end of the file);
    - meeting notes from the last few days (`paths.meetings_dir`, via `meetings_scan` / `meetings_read`);
    - open tasks from your task manager, if the profile names one.
-4. If a source cannot be read (permissions, tool down), say so in the diagnosis and continue. Do not complete from memory.
+4. If the product has a folder `INDEX.md`, run `folder_standard.py audit` (`/pm:folders`) and carry its errors and archive candidates into the diagnosis as housekeeping actions.
+5. If a source cannot be read (permissions, tool down), say so in the diagnosis and continue. Do not complete from memory.
 
 ### 2. Extract what is new
 

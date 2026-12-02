@@ -1,7 +1,7 @@
 ---
 name: start
 description: "Entry point of the pm plugin, invoked as /pm:start. Use it when opening the week, asking 'where are we and what is next?', starting a product, preparing a report or launch, or when you are not sure which pm skill applies. It resolves the project profile, reads the registers (risks, dependencies, decisions, plan, meeting notes), diagnoses the product stage and gate, lists the next actions and upcoming risks, and routes to the specialist skills (risks, dependencies, cadence, discovery, definition, stakeholders, client-governance, quality-launch, measure-operate, records, capacity-changes, profile-setup). Default mode is diagnose and propose: nothing is written, sent or published without your approval."
-argument-hint: "<optional mode: diagnose | setup | planning | daily | review | weekly | retro | handover | risks | dependencies | launch>"
+argument-hint: "<optional mode: diagnose | today | setup | planning | daily | review | weekly | retro | handover | risks | dependencies | launch>"
 ---
 
 # Start: product management entry point
@@ -12,6 +12,7 @@ One invocation answers three questions: **where are we, what is next, and what i
 
 ```
 /pm:start                  full diagnosis (default mode)
+/pm:start today            the PM asks what you want to do today, or proposes up to three items
 /pm:start planning         run the weekly planning (hands off to /pm:cadence)
 /pm:start risks            review the risk register (hands off to /pm:risks)
 /pm:start setup            interview and create the project profile (/pm:profile-setup)
@@ -41,6 +42,7 @@ One invocation answers three questions: **where are we, what is next, and what i
 | If the user... | Go to |
 |---|---|
 | Asks for the diagnosis, "what is next?" | `references/diagnostic-mode.md` (this skill) |
+| Asks "what do I do today?" or opens a work session | `references/today-mode.md` (this skill) |
 | Asks about the product stage or the criteria to move on | `references/product-lifecycle.md` (this skill) |
 | Asks how the AI should behave in this work | `references/ai-collaboration.md` (this skill) |
 | Asks for a chained flow of several skills with a defined output | `references/workflows.md` (18 flows, each in `references/workflow-<name>.md`) |
@@ -63,6 +65,7 @@ One invocation answers three questions: **where are we, what is next, and what i
 | Briefs and reviews work delegated to people or AI agents | `/pm:delegation` |
 | Needs the skills or messages in another language, or a translation checked | `/pm:localization` |
 | Wants the whole piece of work driven and audited: which skills to run, in what order, closed against their criteria | `/pm:orchestration` and the `pm-orchestrator` agent |
+| Creates, audits or tidies the product's folders; asks where something goes or how to name it | `/pm:folders` |
 | Plans and controls a project end to end: life cycle, gates, charter, RACI, schedule, portfolio, health | `/pm:project-management` |
 | Runs Scrum: roles, events, artifacts, estimation, velocity, retro formats, team health | `/pm:scrum` |
 | Tracks budget: planned, committed, spent, forecast, variance, earned value | `/pm:budget` |

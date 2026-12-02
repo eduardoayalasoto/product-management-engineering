@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- `folders` skill (`/pm:folders`): one folder and naming standard for a product. PARA life cycle at the top (`00-inbox`, `10-projects`, `20-areas`, `30-resources`, `90-archive`), decimal IDs below (`11.04`), folder names that say what the work is, a file naming convention, an `INDEX.md` with owner and review date, and archive rules.
+- `scripts/folder_standard.py`: `plan` (previews the tree; creates only with `--apply --confirm`), `audit` (names, depth, duplicate IDs, index coverage, inbox age, stale initiatives) and `next-id`. It never moves, renames or deletes.
+- `/pm:start today`: the PM asks what you want to do today or, if you do not know, proposes at most three items from the registers, the run queue and the critical path, and keeps an append-only day log (`.pm/today.md`). The diagnosis now includes the folder audit when an `INDEX.md` exists.
+- Spanish translation of both.
+
 ## 0.2.1
 
 - Proofreading in `/pm:writing` (`references/proofreading.md`): grammar, logic and flow review with targeted fixes, checked against the declared voice guide and the text's own language; covers `grammar-check` and `proofread` of `pm-skills`.

@@ -1,7 +1,7 @@
 ---
 name: start
 description: "Punto de entrada del plugin pm, que se invoca como /pm:start. Úsala al abrir la semana, al preguntar '¿dónde estamos y qué sigue?', al arrancar un producto, al preparar un reporte o un lanzamiento, o cuando no tengas claro qué skill de pm aplica. Resuelve el perfil del proyecto, lee los registros (riesgos, dependencias, decisiones, plan, notas de reunión), diagnostica la etapa y la compuerta del producto, lista las siguientes acciones y los riesgos que se acercan, y enruta a las skills especialistas (risks, dependencies, cadence, discovery, definition, stakeholders, client-governance, quality-launch, measure-operate, records, capacity-changes, profile-setup). El modo por defecto es diagnosticar y proponer: nada se escribe, se envía ni se publica sin tu aprobación."
-argument-hint: "<optional mode: diagnose | setup | planning | daily | review | weekly | retro | handover | risks | dependencies | launch>"
+argument-hint: "<optional mode: diagnose | today | setup | planning | daily | review | weekly | retro | handover | risks | dependencies | launch>"
 ---
 
 # Start: punto de entrada de la gestión de producto
@@ -12,6 +12,7 @@ Una sola invocación responde tres preguntas: **dónde estamos, qué sigue y qu�
 
 ```
 /pm:start                  diagnóstico completo (modo por defecto)
+/pm:start today            el PM pregunta qué quieres hacer hoy, o propone hasta tres elementos
 /pm:start planning         corre el planning semanal (pasa el control a /pm:cadence)
 /pm:start risks            revisa el registro de riesgos (pasa el control a /pm:risks)
 /pm:start setup            entrevista y crea el perfil del proyecto (/pm:profile-setup)
@@ -41,6 +42,7 @@ Una sola invocación responde tres preguntas: **dónde estamos, qué sigue y qu�
 | Si el usuario... | Ve a |
 |---|---|
 | Pide el diagnóstico, "¿qué sigue?" | `references/diagnostic-mode.md` (esta skill) |
+| Pregunta "¿qué hago hoy?" o abre una sesión de trabajo | `references/today-mode.md` (esta skill) |
 | Pregunta por la etapa del producto o los criterios para avanzar | `references/product-lifecycle.md` (esta skill) |
 | Pregunta cómo debe comportarse la IA en este trabajo | `references/ai-collaboration.md` (esta skill) |
 | Pide un flujo encadenado de varias skills con una salida definida | `references/workflows.md` (18 flujos, cada uno en `references/workflow-<name>.md`) |
@@ -66,6 +68,7 @@ Una sola invocación responde tres preguntas: **dónde estamos, qué sigue y qu�
 | Planea y controla un proyecto de punta a punta: ciclo de vida, compuertas, acta de constitución, RACI, cronograma, portafolio, salud | `/pm:project-management` |
 | Conduce Scrum: roles, eventos, artefactos, estimación, velocidad, formatos de retro, salud del equipo | `/pm:scrum` |
 | Da seguimiento al presupuesto: planeado, comprometido, gastado, pronóstico, variación, valor ganado | `/pm:budget` |
+| Crea, audita u ordena las carpetas del producto; pregunta dónde va algo o cómo nombrarlo | `/pm:folders` |
 | Configura el sistema de trabajo: diseño del gestor, espacio de documentación, accesos, plantillas, adaptadores | `/pm:work-system-setup` |
 | Especifica, revisa o audita pantallas e interfaz | `/pm:ui-design` |
 | Escribe reportes, PRDs o actualizaciones para que se lean como escritos por una persona | `/pm:writing` |
